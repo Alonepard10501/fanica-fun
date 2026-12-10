@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "erzeugt": "2026-12-10T10:54:15Z",
+ "datenstand": "be0925ba638a",
+ "saisons": [
+  {
+   "saison": 2026,
+   "datei": "2026.json",
+   "erzeugt": "2026-12-10T10:54:15Z",
+   "rennen": 23,
+   "ergebnisse": 23
+  },
+  {
+   "saison": 2027,
+   "datei": "2027.json",
+   "erzeugt": "2026-12-10T10:54:15Z",
+   "rennen": 24,
+   "ergebnisse": 0
+  }
+ ],
+ "meldungen": [
+  "Neuer Fahrer: Yuki Tsunoda (yuki-tsunoda)",
+  "Neuer Fahrer: Ryō Hirakawa (ryo-hirakawa)",
+  "Neuer Fahrer: Rafael Câmara (rafael-camara)",
+  "Neue Strecke: Portimão, Portugal (portimao)",
+  "Neue Strecke: Istanbul, Türkei (istanbul)"
+ ],
+ "lizenz": {
+  "urheber": "F1DB (Marcel Overdijk)",
+  "lizenz": "CC BY 4.0 (Creative Commons Namensnennung 4.0 International)",
+  "lizenz_link": "https://creativecommons.org/licenses/by/4.0/",
+  "daten_link": "https://github.com/f1db/f1db",
+  "veraendert": "Verändert: Auszug aus den Originaldaten, Namen, Orte und Zeiten in eigener Schreibweise und in ein eigenes Dateiformat umgewandelt.",
+  "gewaehrleistung": "Ohne Gewähr: Die Daten werden so bereitgestellt, wie sie sind, ohne Gewährleistung und ohne Haftung (Abschnitt 5 der Lizenz).",
+  "keine_billigung": "Der Urheber der Daten steht in keiner Verbindung zu dieser Datei und billigt sie nicht."
+ }
+}

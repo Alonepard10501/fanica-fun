@@ -1,0 +1,15 @@
+{
+ "ids": {
+  "alpine": "Alpine",
+  "aston-martin": "Aston Martin",
+  "audi": "Audi",
+  "cadillac": "Cadillac",
+  "ferrari": "Ferrari",
+  "haas": "Haas",
+  "mclaren": "McLaren",
+  "mercedes": "Mercedes",
+  "racing-bulls": "Racing Bulls",
+  "red-bull": "Red Bull",
+  "williams": "Williams"
+ }
+}

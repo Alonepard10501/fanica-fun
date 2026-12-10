@@ -1,0 +1,323 @@
+{
+ "zweck": "Formatprobe der Quelldaten: belegte Pfade, Felder und Archivaufbau",
+ "abgerufen": "2026-12-10",
+ "lizenz": {
+  "urheber": "F1DB (Marcel Overdijk)",
+  "lizenz": "CC BY 4.0",
+  "lizenz_link": "https://creativecommons.org/licenses/by/4.0/",
+  "daten_link": "https://github.com/f1db/f1db",
+  "veraendert": "Auszug fuer Tests: ausgewaehlte Dateien und Felder"
+ },
+ "roh": {
+  "quelle": "https://codeload.github.com/f1db/f1db/tar.gz/refs/heads/main",
+  "stand": "be0925b",
+  "wurzel_im_archiv": "f1db-f1db-<commit>/src/data/",
+  "ordner": [
+   "chassis",
+   "circuits",
+   "constructors",
+   "continents",
+   "countries",
+   "drivers",
+   "engine-manufacturers",
+   "engines",
+   "entrants",
+   "grands-prix",
+   "seasons",
+   "tyre-manufacturers"
+  ],
+  "saison": "seasons/<jahr>/{entrants,driver-standings,constructor-standings}.yml",
+  "rennordner": "seasons/<jahr>/races/<runde zweistellig>-<grandPrixId>/",
+  "rennordner_2026": [
+   "01-australia",
+   "02-china",
+   "03-japan",
+   "04-miami",
+   "05-canada",
+   "06-monaco",
+   "07-barcelona-catalunya",
+   "08-austria",
+   "09-great-britain",
+   "10-belgium",
+   "11-hungary",
+   "12-netherlands",
+   "13-italy",
+   "14-spain",
+   "15-azerbaijan",
+   "16-bahrain",
+   "17-singapore",
+   "18-united-states",
+   "19-mexico",
+   "20-sao-paulo",
+   "21-las-vegas",
+   "22-qatar",
+   "23-abu-dhabi"
+  ],
+  "rennordner_2027": [
+   "01-bahrain",
+   "02-saudi-arabia",
+   "03-australia",
+   "04-japan",
+   "05-china",
+   "06-miami",
+   "07-canada",
+   "08-monaco",
+   "09-portugal",
+   "10-great-britain",
+   "11-austria",
+   "12-belgium",
+   "13-hungary",
+   "14-italy",
+   "15-spain",
+   "16-azerbaijan",
+   "17-turkey",
+   "18-singapore",
+   "19-united-states",
+   "20-mexico",
+   "21-sao-paulo",
+   "22-las-vegas",
+   "23-qatar",
+   "24-abu-dhabi"
+  ],
+  "dateien_je_rennen_2026": [
+   "constructor-standings.yml",
+   "driver-of-the-day-results.yml",
+   "driver-standings.yml",
+   "fastest-laps.yml",
+   "free-practice-1-results.yml",
+   "free-practice-2-results.yml",
+   "free-practice-3-results.yml",
+   "pit-stops.yml",
+   "qualifying-results.yml",
+   "race-results.yml",
+   "race.yml",
+   "starting-grid-positions.yml"
+  ],
+  "dateien_je_rennen_2027": [
+   "race.yml"
+  ],
+  "felder": {
+   "race.yml": [
+    "circuitId",
+    "circuitLayoutId",
+    "circuitType",
+    "courseLength",
+    "date",
+    "direction",
+    "distance",
+    "freePractice1Date",
+    "freePractice1Time",
+    "grandPrixId",
+    "id",
+    "laps",
+    "officialName",
+    "qualifyingDate",
+    "qualifyingFormat",
+    "qualifyingTime",
+    "round",
+    "sprintQualifyingDate",
+    "sprintQualifyingFormat",
+    "sprintQualifyingTime",
+    "sprintRaceDate",
+    "sprintRaceDistance",
+    "sprintRaceLaps",
+    "sprintRaceTime",
+    "time",
+    "turns"
+   ],
+   "race-results.yml": [
+    "constructorId",
+    "driverId",
+    "driverNumber",
+    "engineManufacturerId",
+    "gap",
+    "gridPosition",
+    "interval",
+    "laps",
+    "points",
+    "position",
+    "reasonRetired",
+    "time",
+    "timePenalty",
+    "tyreManufacturerId"
+   ],
+   "qualifying-results.yml": [
+    "constructorId",
+    "driverId",
+    "driverNumber",
+    "engineManufacturerId",
+    "gap",
+    "interval",
+    "laps",
+    "position",
+    "q1",
+    "q2",
+    "q3",
+    "tyreManufacturerId"
+   ],
+   "starting-grid-positions.yml": [
+    "constructorId",
+    "driverId",
+    "driverNumber",
+    "engineManufacturerId",
+    "gridPenalty",
+    "position",
+    "time",
+    "tyreManufacturerId"
+   ],
+   "entrants.yml": [
+    "chassisId",
+    "constructorId",
+    "countryId",
+    "driverId",
+    "drivers",
+    "engineId",
+    "engineManufacturerId",
+    "entrantId",
+    "rounds",
+    "testDriver",
+    "tyreManufacturerId"
+   ],
+   "driver-standings.yml": [
+    "driverId",
+    "points",
+    "position"
+   ],
+   "constructor-standings.yml": [
+    "constructorId",
+    "engineManufacturerId",
+    "points",
+    "position"
+   ],
+   "drivers/<id>.yml": [
+    "abbreviation",
+    "countryOfBirthCountryId",
+    "dateOfBirth",
+    "dateOfDeath",
+    "firstName",
+    "fullName",
+    "gender",
+    "id",
+    "lastName",
+    "name",
+    "nationalityCountryId",
+    "permanentNumber",
+    "placeOfBirth",
+    "secondNationalityCountryId"
+   ],
+   "circuits/<id>.yml": [
+    "countryId",
+    "direction",
+    "fullName",
+    "id",
+    "latitude",
+    "layouts",
+    "length",
+    "longitude",
+    "name",
+    "placeName",
+    "previousNames",
+    "turns",
+    "type"
+   ],
+   "countries/<id>.yml": [
+    "alpha2Code",
+    "alpha3Code",
+    "continentId",
+    "demonym",
+    "id",
+    "iocCode",
+    "name"
+   ],
+   "constructors/<id>.yml": [
+    "chronology",
+    "constructorId",
+    "countryId",
+    "fullName",
+    "id",
+    "name",
+    "yearFrom",
+    "yearTo"
+   ]
+  },
+  "befunde": [
+   "Zeiten stehen ohne Anfuehrungszeichen als HH:MM in UTC, Datum als JJJJ-MM-TT (UTC-Datum); YAML 1.1 liest 04:00 sonst als Zahl 240, deshalb nur Zeichenketten laden.",
+   "race-results.yml: position ist Zahl oder DNF/DNS/DSQ/NC; Ueberrundete mit gap \"+1 lap\" bzw. \"+n laps\" und leerem time; timePenalty steht separat.",
+   "entrants.yml: rounds als Text \"1-23\", leer vor der Saison; testDriver: true fuer Testfahrer.",
+   "2027 hat je Rennen nur race.yml; alle *Time-Felder leer; driver-standings.yml und constructor-standings.yml sind leer.",
+   "Kein Feld fuer Absagen; abgesagte Rennen fehlen einfach, die Runden werden neu gezaehlt.",
+   "Runde 16 2026 ist grandPrixId bahrain auf circuitId sepang (Ordner 16-bahrain).",
+   "lastName traegt Zusaetze und Akzente (Sainz Jr., Hülkenberg, Pérez, Câmara)."
+  ]
+ },
+ "release": {
+  "liste": "https://api.github.com/repos/f1db/f1db/releases",
+  "v2026.23.0": {
+   "vorab": false,
+   "veroeffentlicht": "2026-12-06T21:45:59Z",
+   "assets_json": [
+    "f1db-json-single.tgz",
+    "f1db-json-single.zip",
+    "f1db-json-splitted.tgz",
+    "f1db-json-splitted.zip"
+   ],
+   "smile": [
+    "f1db-smile-single.zip",
+    "f1db-smile-splitted.zip"
+   ],
+   "sha256": {
+    "f1db-json-single.tgz": "7022e151425230121c92fcedf0f5705b9bd1cfe8b93b0fa2a855e47145bef665",
+    "f1db-json-single.zip": "cf132fb417bd7525fa6a77e60078a157dab4027b9eed2b1bff40ae63ef3a4fbe"
+   },
+   "inhalt_tgz": [
+    "package/package.json",
+    "package/data/f1db.json",
+    "package/data/f1db.schema.json"
+   ],
+   "inhalt_zip": [
+    "f1db.json",
+    "f1db.schema.json"
+   ]
+  },
+  "v2027.0.0-alpha1": {
+   "vorab": true,
+   "veroeffentlicht": "2026-12-08T00:05:27Z",
+   "assets_json": [
+    "f1db-json-single.tgz",
+    "f1db-json-splitted.tgz"
+   ],
+   "smile": [],
+   "zip": [],
+   "sha256": {
+    "f1db-json-single.tgz": "981d22a32c7844dd207ca982b92717848dfd443bf8cccb2027ad72215e85dce6"
+   },
+   "inhalt_tgz": [
+    "package/package.json",
+    "package/data/f1db.json",
+    "package/data/f1db.schema.json"
+   ]
+  },
+  "pruefsummen": "checksums_sha256.txt je Release, Zeilen \"<sha256> *<datei>\"",
+  "oberste_schluessel": [
+   "drivers",
+   "constructors",
+   "chassis",
+   "engineManufacturers",
+   "engines",
+   "tyreManufacturers",
+   "entrants",
+   "circuits",
+   "grandsPrix",
+   "seasons",
+   "races",
+   "continents",
+   "countries"
+  ],
+  "befunde": [
+   "Ab v2027 nur .tgz, kein .zip mehr (bestaetigt).",
+   "Smile faellt ab v2027 weg (bestaetigt).",
+   "Die Vorabversion enthaelt alle Jahre bis 2027, nicht nur 2027.",
+   "Release-Rennen tragen positionText, gapLaps und Listen rounds statt Text."
+  ]
+ }
+}

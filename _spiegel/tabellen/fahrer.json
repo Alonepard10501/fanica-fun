@@ -1,0 +1,105 @@
+{
+ "umschreibung": {
+  "Hulkenberg": "Hülkenberg",
+  "Perez": "Pérez"
+ },
+ "amtlich": {
+  "Bortoletto": "Bortoleto"
+ },
+ "ids": {
+  "alexander-albon": {
+   "name": "Albon",
+   "vorname": "Alexander"
+  },
+  "arvid-lindblad": {
+   "name": "Lindblad",
+   "vorname": "Arvid"
+  },
+  "carlos-sainz-jr": {
+   "name": "Sainz",
+   "vorname": "Carlos"
+  },
+  "charles-leclerc": {
+   "name": "Leclerc",
+   "vorname": "Charles"
+  },
+  "daniel-ricciardo": {
+   "name": "Ricciardo"
+  },
+  "esteban-ocon": {
+   "name": "Ocon",
+   "vorname": "Esteban"
+  },
+  "fernando-alonso": {
+   "name": "Alonso",
+   "vorname": "Fernando"
+  },
+  "franco-colapinto": {
+   "name": "Colapinto",
+   "vorname": "Franco"
+  },
+  "gabriel-bortoleto": {
+   "name": "Bortoleto",
+   "vorname": "Gabriel"
+  },
+  "george-russell": {
+   "name": "Russell",
+   "vorname": "George"
+  },
+  "isack-hadjar": {
+   "name": "Hadjar",
+   "vorname": "Isack"
+  },
+  "kevin-magnussen": {
+   "name": "Magnussen"
+  },
+  "kimi-antonelli": {
+   "name": "Antonelli",
+   "vorname": "Andrea Kimi"
+  },
+  "lance-stroll": {
+   "name": "Stroll",
+   "vorname": "Lance"
+  },
+  "lando-norris": {
+   "name": "Norris",
+   "vorname": "Lando"
+  },
+  "lewis-hamilton": {
+   "name": "Hamilton",
+   "vorname": "Lewis"
+  },
+  "liam-lawson": {
+   "name": "Lawson",
+   "vorname": "Liam"
+  },
+  "max-verstappen": {
+   "name": "Verstappen",
+   "vorname": "Max"
+  },
+  "nico-hulkenberg": {
+   "name": "Hülkenberg",
+   "vorname": "Nico"
+  },
+  "oliver-bearman": {
+   "name": "Bearman",
+   "vorname": "Oliver"
+  },
+  "oscar-piastri": {
+   "name": "Piastri",
+   "vorname": "Oscar"
+  },
+  "pierre-gasly": {
+   "name": "Gasly",
+   "vorname": "Pierre"
+  },
+  "sergio-perez": {
+   "name": "Pérez",
+   "vorname": "Sergio"
+  },
+  "valtteri-bottas": {
+   "name": "Bottas",
+   "vorname": "Valtteri"
+  }
+ }
+}

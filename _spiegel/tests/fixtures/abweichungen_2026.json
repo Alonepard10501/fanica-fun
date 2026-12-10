@@ -1,0 +1,10 @@
+{
+ "rennen": {
+  "6": {
+   "grund": "Strafen-Nachtrag: Gasly erhielt nach dem Rennen 10 s Zeitstrafe (timePenalty 10.000 in race-results.yml, Runde 6) und fiel von Platz 4 auf 7; die App-Daten führen den Zieleinlauf vor der Strafe.",
+   "plaetze": [4, 5, 6, 7],
+   "app": ["Antonelli", "Hamilton", "Hadjar", "Gasly", "Piastri", "Lawson", "Lindblad", "Albon", "Ocon", "Alonso"],
+   "spiegel": ["Antonelli", "Hamilton", "Hadjar", "Piastri", "Lawson", "Lindblad", "Gasly", "Albon", "Ocon", "Alonso"]
+  }
+ }
+}
