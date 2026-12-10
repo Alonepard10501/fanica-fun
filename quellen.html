@@ -64,8 +64,9 @@
 
   <div class="karte">
     <h2>Woher die Daten kommen</h2>
-    <p>Rennkalender, endgültige Ergebnisse, Qualifying, Startaufstellung und WM-Stand stammen aus dem offenen Datensatz <b>F1DB</b>.</p>
-    <p>Vorläufige Werte trägt nur der Organisator einer Tipprunde in der App ein. Sobald der Datensatz die endgültigen Werte enthält, ersetzen diese die vorläufigen.</p>
+    <p>Diese Angaben gelten ab dem App-Update vor der Saison 2027. Ab dann stammen Rennkalender mit Sessionzeiten, Fahrer, Teams, Startnummern, endgültige Ergebnisse, Qualifying, Startaufstellung und WM-Stand aus dem offenen Datensatz <b>F1DB</b>.</p>
+    <p>Vorläufige Werte trägt dann nur der Organisator einer Tipprunde in der App ein. Sobald der Datensatz die endgültigen Werte enthält, ersetzen diese die vorläufigen.</p>
+    <p>Die derzeit im Store erhältliche Fassung der App bezieht ihre Daten noch nicht auf diesem Weg.</p>
   </div>
 
   <div class="karte">
@@ -74,7 +75,7 @@
       <li><b>Urheber:</b> F1DB (Marcel Overdijk)</li>
       <li><b>Daten:</b> <a href="https://github.com/f1db/f1db" rel="noopener">github.com/f1db/f1db</a></li>
       <li><b>Lizenz:</b> CC BY 4.0 – Creative Commons Namensnennung 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">creativecommons.org/licenses/by/4.0/</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">deutsche Zusammenfassung</a>)</li>
-      <li><b>Verändert:</b> Die Daten wurden verändert. FaNiCa Fun verwendet nur einen Auszug (Rennkalender, Ergebnisse, Qualifying, Startaufstellung und WM-Stand) und schreibt Fahrer-, Team- und Ortsnamen sowie Zeiten in die Schreibweise der App um.</li>
+      <li><b>Verändert:</b> Die Daten wurden verändert. FaNiCa Fun verwendet nur einen Auszug (Rennkalender mit Sessionzeiten, Fahrer, Teams, Startnummern, Ergebnisse, Qualifying, Startaufstellung und WM-Stand) und schreibt Fahrer-, Team- und Ortsnamen sowie Zeiten in die Schreibweise der App um.</li>
       <li><b>Gewährleistung:</b> Die Daten werden ohne Gewähr bereitgestellt, so wie sie sind, ohne Gewährleistung und ohne Haftung (Abschnitt 5 der Lizenz).</li>
       <li><b>Keine Billigung:</b> Der Urheber der Daten steht in keiner Verbindung zu FaNiCa Fun und billigt diese Nutzung nicht.</li>
     </ul>
@@ -102,8 +103,9 @@
 
   <div class="karte">
     <h2>Where the data comes from</h2>
-    <p>Race calendar, final results, qualifying, starting grid and championship standings come from the open dataset <b>F1DB</b>.</p>
-    <p>Provisional values are entered in the app only by the organiser of a prediction league. As soon as the dataset contains the final values, they replace the provisional ones.</p>
+    <p>This information applies from the app update before the 2027 season. From then on, the race calendar with session times, drivers, teams, car numbers, final results, qualifying, starting grid and championship standings come from the open dataset <b>F1DB</b>.</p>
+    <p>Provisional values are then entered in the app only by the organiser of a prediction league. As soon as the dataset contains the final values, they replace the provisional ones.</p>
+    <p>The version currently available in the stores does not yet obtain its data this way.</p>
   </div>
 
   <div class="karte">
@@ -112,7 +114,7 @@
       <li><b>Creator:</b> F1DB (Marcel Overdijk)</li>
       <li><b>Data:</b> <a href="https://github.com/f1db/f1db" rel="noopener">github.com/f1db/f1db</a></li>
       <li><b>Licence:</b> CC BY 4.0 – Creative Commons Attribution 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">creativecommons.org/licenses/by/4.0/</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="noopener">summary</a>)</li>
-      <li><b>Modified:</b> The data has been modified. FaNiCa Fun uses an extract only (race calendar, results, qualifying, starting grid and championship standings) and rewrites driver, team and place names as well as times in the spelling used in the app.</li>
+      <li><b>Modified:</b> The data has been modified. FaNiCa Fun uses an extract only (race calendar with session times, drivers, teams, car numbers, results, qualifying, starting grid and championship standings) and rewrites driver, team and place names as well as times in the spelling used in the app.</li>
       <li><b>Warranty:</b> The data is provided as is, without warranties of any kind and without liability (Section 5 of the licence).</li>
       <li><b>No endorsement:</b> The creator of the data is not affiliated with FaNiCa Fun and does not endorse this use.</li>
     </ul>
@@ -150,9 +152,11 @@ function sprache(s) {
   document.getElementById("ben").classList.toggle("an", s === "en");
   document.querySelectorAll("[data-sprache]").forEach(el => { el.hidden = el.getAttribute("data-sprache") !== s; });
 }
+const SPRACHEN = ["de", "en"];
 let spr = "de"; try { spr = localStorage.getItem("fanica_sprache") || "de"; } catch(e) {}
-if (new URLSearchParams(location.search).get("lang") === "en") spr = "en";
-sprache(spr === "en" ? "en" : "de");
+const gewuenscht = new URLSearchParams(location.search).get("lang");
+if (SPRACHEN.includes(gewuenscht)) spr = gewuenscht;
+sprache(SPRACHEN.includes(spr) ? spr : "de");
 </script>
 </body>
 </html>

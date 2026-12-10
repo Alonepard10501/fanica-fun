@@ -2,8 +2,12 @@
 
 import html.parser
 import json
+import os
 import pathlib
 import re
+import shutil
+import subprocess
+import tempfile
 import unittest
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -42,6 +46,13 @@ def _lesen(pfad):
     p = _Leser()
     p.feed(pfad.read_text(encoding='utf-8'))
     return p
+
+
+def _browser():
+    kandidaten = [shutil.which(n) for n in ('msedge', 'chromium', 'chromium-browser', 'google-chrome')]
+    kandidaten += [os.path.join(os.environ.get(v, ''), 'Microsoft', 'Edge', 'Application', 'msedge.exe')
+                   for v in ('ProgramFiles(x86)', 'ProgramFiles')]
+    return next((k for k in kandidaten if k and os.path.isfile(k)), None)
 
 
 def _flach(text):
@@ -91,11 +102,22 @@ class Quellenseite(unittest.TestCase):
             else:
                 self.assertIn(link, EXTERN, link)
 
-    def test_kein_wikipedia_kein_grand_prix(self):
+    def test_keine_verworfene_quelle_kein_grand_prix(self):
         roh = SEITE.read_text(encoding='utf-8').lower()
-        self.assertNotIn('wikipedia', roh)
-        self.assertNotIn('wikimedia', roh)
+        self.assertNotIn('wiki', roh)
         self.assertNotIn('grand prix', roh)
+
+    def test_zeitbezug_ab_dem_update_vor_2027(self):
+        for teil in ('ab dem App-Update vor der Saison 2027', 'Die derzeit im Store erhältliche Fassung'):
+            self.assertIn(teil, self.de, teil)
+        for teil in ('from the app update before the 2027 season', 'The version currently available in the stores'):
+            self.assertIn(teil, self.en, teil)
+
+    def test_aufzaehlung_vollstaendig(self):
+        for teil in ('Fahrer', 'Teams', 'Startnummern', 'Sessionzeiten'):
+            self.assertGreaterEqual(self.de.count(teil), 2, teil)
+        for teil in ('drivers', 'teams', 'car numbers', 'session times'):
+            self.assertGreaterEqual(self.en.count(teil), 2, teil)
 
     def test_startseite_verlinkt_die_quellenseite_im_fuss(self):
         roh = (REPO / 'index.html').read_text(encoding='utf-8')
@@ -116,6 +138,25 @@ class Quellenseite(unittest.TestCase):
             self.assertIsNotNone(treffer, sprache)
             werte[sprache] = treffer.group(1)
         self.assertEqual(werte, {'de': 'Datenquellen &amp; Lizenzen', 'en': 'Data sources &amp; licences'})
+
+    def test_sprachparameter_setzt_sich_in_beide_richtungen_durch(self):
+        roh = SEITE.read_text(encoding='utf-8')
+        self.assertNotRegex(roh, r'get\("lang"\)\s*===\s*"(de|en)"')
+        self.assertIn('SPRACHEN.includes(', roh)
+
+    @unittest.skipUnless(_browser(), 'kein Browser für den Lauf ohne Fenster')
+    def test_sprachparameter_im_browser(self):
+        url = SEITE.as_uri()
+        with tempfile.TemporaryDirectory() as profil:
+            def lang(suffix):
+                r = subprocess.run([_browser(), '--headless=new', '--disable-gpu', f'--user-data-dir={profil}',
+                                    '--dump-dom', url + suffix], capture_output=True, text=True, timeout=90,
+                                   encoding='utf-8', errors='replace')
+                return re.search(r'<html lang="(\w+)"', r.stdout).group(1)
+            self.assertEqual(lang('?lang=en'), 'en')
+            self.assertEqual(lang(''), 'en')
+            self.assertEqual(lang('?lang=de'), 'de')
+            self.assertEqual(lang(''), 'de')
 
     def test_f1db_nur_auf_der_quellenseite(self):
         for p in REPO.rglob('*'):

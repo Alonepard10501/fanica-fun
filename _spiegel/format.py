@@ -20,7 +20,7 @@ LIZENZ = {
 }
 
 STAENDE = ('vorlaeufig', 'endgueltig')
-QUELLEN = ('datensatz', 'wikipedia', 'nachtrag')
+QUELLEN = ('datensatz', 'nachtrag')
 BLOECKE = ('ergebnis', 'quali', 'grid')
 SESSION_TYPEN = ('training1', 'training2', 'training3', 'sprint_quali', 'sprint')
 

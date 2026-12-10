@@ -46,6 +46,16 @@ class Format(unittest.TestCase):
         d['kalender'][0]['stadt'] = ''
         self.assertGreaterEqual(len(fmt.schema_fehler(d)), 3)
 
+    def test_quelle_nur_datensatz_oder_nachtrag(self):
+        self.assertEqual(fmt.QUELLEN, ('datensatz', 'nachtrag'))
+        for quelle in ('datensatz', 'nachtrag'):
+            d = copy.deepcopy(self.d26)
+            d['rennen']['1']['ergebnis']['quelle'] = quelle
+            self.assertEqual(fmt.schema_fehler(d), [])
+        d = copy.deepcopy(self.d26)
+        d['rennen']['1']['ergebnis']['quelle'] = 'fremd'
+        self.assertEqual(len(fmt.schema_fehler(d)), 1)
+
     def test_lizenzblock_vollstaendig(self):
         l = self.d26['lizenz']
         for k in ('urheber', 'lizenz', 'lizenz_link', 'veraendert', 'daten_link', 'gewaehrleistung'):
