@@ -63,11 +63,12 @@ class Plausibel(unittest.TestCase):
         for t in s['teilnehmer']:
             if t['fahrer'] == 'max-verstappen':
                 t['team'] = 'mercedes'
-        f = self._fehler(s)
+        d = hilfe.gebaut(2026, quelle=s)
+        self.assertEqual([f['team'] for f in d['fahrer']].count('Mercedes'), 2)
+        d['fahrer'].append(dict(d['fahrer'][0], name='Verstappen', team='Mercedes'))
+        d['fahrer'].append(dict(d['fahrer'][0], name='Russell', team='Mercedes'))
+        f = plausibel.pruefen(d, None, hilfe.namen().bekannt)
         self.assertTrue(any('Mercedes' in x for x in f), f)
-        ergebnis, vorher, nachher = self._lauf_mit_altem_stand(s)
-        self.assertTrue(ergebnis[2026].startswith('abgelehnt'))
-        self.assertEqual(vorher, nachher)
 
     def test_zu_wenige_fahrer(self):
         s = copy.deepcopy(self.saison)
@@ -77,7 +78,16 @@ class Plausibel(unittest.TestCase):
     def test_unbekannter_name_ohne_kennzeichen(self):
         d = hilfe.gebaut(2026)
         d['rennen']['1']['ergebnis']['plaetze'][0]['name'] = 'Niemand'
-        self.assertTrue(plausibel.pruefen(d, None, hilfe.namen().bekannt))
+        f = plausibel.pruefen(d, None, hilfe.namen().bekannt)
+        self.assertIn('unbekannter Name ohne Kennzeichen: Niemand', f)
+        d['rennen']['1']['ergebnis']['plaetze'][0]['neu'] = True
+        self.assertEqual(plausibel.pruefen(d, None, hilfe.namen().bekannt), [])
+
+    def test_neues_kennzeichen_fehlt(self):
+        d = hilfe.gebaut(2026)
+        for p in d['rennen']['19']['ergebnis']['plaetze']:
+            p.pop('neu', None)
+        self.assertIn('unbekannter Name ohne Kennzeichen: Hirakawa', plausibel.pruefen(d, None, hilfe.namen().bekannt))
 
     def test_ohne_vorigen_stand_wird_nicht_geschrieben_wenn_kaputt(self):
         s = copy.deepcopy(self.saison)

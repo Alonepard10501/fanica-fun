@@ -11,7 +11,8 @@
  "roh": {
   "quelle": "https://codeload.github.com/f1db/f1db/tar.gz/refs/heads/main",
   "stand": "be0925b",
-  "wurzel_im_archiv": "f1db-f1db-<commit>/src/data/",
+  "wurzel_im_archiv": "f1db-main/src/data/",
+  "commit_im_archiv": "pax-Kopf comment (40 Zeichen)",
   "ordner": [
    "chassis",
    "circuits",

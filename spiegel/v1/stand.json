@@ -1,19 +1,19 @@
 {
  "format": 1,
- "erzeugt": "2026-12-10T10:54:15Z",
+ "erzeugt": "2026-12-10T11:14:24Z",
  "datenstand": "be0925ba638a",
  "saisons": [
   {
    "saison": 2026,
    "datei": "2026.json",
-   "erzeugt": "2026-12-10T10:54:15Z",
+   "erzeugt": "2026-12-10T11:14:24Z",
    "rennen": 23,
    "ergebnisse": 23
   },
   {
    "saison": 2027,
    "datei": "2027.json",
-   "erzeugt": "2026-12-10T10:54:15Z",
+   "erzeugt": "2026-12-10T11:14:24Z",
    "rennen": 24,
    "ergebnisse": 0
   }
@@ -21,7 +21,7 @@
  "meldungen": [
   "Neuer Fahrer: Yuki Tsunoda (yuki-tsunoda)",
   "Neuer Fahrer: Ryō Hirakawa (ryo-hirakawa)",
-  "Neuer Fahrer: Rafael Câmara (rafael-camara)",
+  "Neuer Fahrer: Rafael Camara (rafael-camara)",
   "Neue Strecke: Portimão, Portugal (portimao)",
   "Neue Strecke: Istanbul, Türkei (istanbul)"
  ],

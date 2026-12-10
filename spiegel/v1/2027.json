@@ -1,7 +1,7 @@
 {
  "format": 1,
  "saison": 2027,
- "erzeugt": "2026-12-10T10:54:15Z",
+ "erzeugt": "2026-12-10T11:14:24Z",
  "lizenz": {
   "urheber": "F1DB (Marcel Overdijk)",
   "lizenz": "CC BY 4.0 (Creative Commons Namensnennung 4.0 International)",
@@ -753,7 +753,7 @@
    "nr": 87
   },
   {
-   "name": "Câmara",
+   "name": "Camara",
    "vorname": "Rafael",
    "team": "Haas",
    "nr": 50,
@@ -870,9 +870,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -982,9 +983,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -1094,9 +1096,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -1206,9 +1209,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -1318,9 +1322,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -1430,9 +1435,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -1542,9 +1548,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -1654,9 +1661,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -1766,9 +1774,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -1878,9 +1887,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -1990,9 +2000,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -2102,9 +2113,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -2214,9 +2226,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -2326,9 +2339,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -2438,9 +2452,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -2550,9 +2565,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -2662,9 +2678,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -2774,9 +2791,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -2886,9 +2904,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -2998,9 +3017,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -3110,9 +3130,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -3222,9 +3243,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -3334,9 +3356,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",
@@ -3446,9 +3469,10 @@
     "nr": 87
    },
    {
-    "name": "Câmara",
+    "name": "Camara",
     "team": "Haas",
-    "nr": 50
+    "nr": 50,
+    "neu": true
    },
    {
     "name": "Lindblad",

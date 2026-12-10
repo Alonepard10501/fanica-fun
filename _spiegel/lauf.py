@@ -118,7 +118,7 @@ def ausfuehren(repo, jetzt, laden, immer=False):
             if not saisons:
                 raise KeyError('keine Saison')
             geladen = True
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             ausfall = ausfall_grund(e)
             print(f'::warning::Quelle: {ausfall} ({type(e).__name__})')
         else:
@@ -206,7 +206,7 @@ def main(argv=None):
     jetzt = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     try:
         info = ausfuehren(args.repo, jetzt, netz_laden, args.immer)
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         print(f'::warning::Lauf abgebrochen, alter Stand bleibt: {type(e).__name__}: {e}')
         _ausgabe('commit', 'false')
         return 0

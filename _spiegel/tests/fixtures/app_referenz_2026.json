@@ -732,5 +732,117 @@
    "Hülkenberg",
    "Lindblad"
   ]
- }
+ },
+ "fahrer": [
+  {
+   "name": "Hamilton",
+   "vorname": "Lewis",
+   "team": "Ferrari"
+  },
+  {
+   "name": "Leclerc",
+   "vorname": "Charles",
+   "team": "Ferrari"
+  },
+  {
+   "name": "Antonelli",
+   "vorname": "Andrea Kimi",
+   "team": "Mercedes"
+  },
+  {
+   "name": "Russell",
+   "vorname": "George",
+   "team": "Mercedes"
+  },
+  {
+   "name": "Verstappen",
+   "vorname": "Max",
+   "team": "Red Bull"
+  },
+  {
+   "name": "Hadjar",
+   "vorname": "Isack",
+   "team": "Red Bull"
+  },
+  {
+   "name": "Gasly",
+   "vorname": "Pierre",
+   "team": "Alpine"
+  },
+  {
+   "name": "Colapinto",
+   "vorname": "Franco",
+   "team": "Alpine"
+  },
+  {
+   "name": "Bearman",
+   "vorname": "Oliver",
+   "team": "Haas"
+  },
+  {
+   "name": "Ocon",
+   "vorname": "Esteban",
+   "team": "Haas"
+  },
+  {
+   "name": "Piastri",
+   "vorname": "Oscar",
+   "team": "McLaren"
+  },
+  {
+   "name": "Norris",
+   "vorname": "Lando",
+   "team": "McLaren"
+  },
+  {
+   "name": "Stroll",
+   "vorname": "Lance",
+   "team": "Aston Martin"
+  },
+  {
+   "name": "Alonso",
+   "vorname": "Fernando",
+   "team": "Aston Martin"
+  },
+  {
+   "name": "Hülkenberg",
+   "vorname": "Nico",
+   "team": "Audi"
+  },
+  {
+   "name": "Bortoleto",
+   "vorname": "Gabriel",
+   "team": "Audi"
+  },
+  {
+   "name": "Lindblad",
+   "vorname": "Arvid",
+   "team": "Racing Bulls"
+  },
+  {
+   "name": "Lawson",
+   "vorname": "Liam",
+   "team": "Racing Bulls"
+  },
+  {
+   "name": "Albon",
+   "vorname": "Alexander",
+   "team": "Williams"
+  },
+  {
+   "name": "Sainz",
+   "vorname": "Carlos",
+   "team": "Williams"
+  },
+  {
+   "name": "Pérez",
+   "vorname": "Sergio",
+   "team": "Cadillac"
+  },
+  {
+   "name": "Bottas",
+   "vorname": "Valtteri",
+   "team": "Cadillac"
+  }
+ ]
 }

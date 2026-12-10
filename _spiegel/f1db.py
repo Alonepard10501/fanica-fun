@@ -80,7 +80,7 @@ def _wahr(v):
 
 
 def yaml_lesen(text):
-    """Liest YAML ausschließlich als Zeichenketten, damit 04:00 und Datumswerte Text bleiben."""
+    """Liest YAML ausschließlich als Zeichenketten."""
     return yaml.load(text, Loader=yaml.BaseLoader)
 
 

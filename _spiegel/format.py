@@ -91,7 +91,8 @@ def _block_fehler(w, b):
     if not isinstance(plaetze, list) or not plaetze:
         return f + [f'{w}: plaetze']
     for p in plaetze:
-        if set(p) != {'name', 'team', 'zeit'} or not _text(p['name']) or not isinstance(p['zeit'], str):
+        if (set(p) - {'neu'} != {'name', 'team', 'zeit'} or p.get('neu', True) is not True
+                or not _text(p['name']) or not isinstance(p['zeit'], str)):
             f.append(f'{w}: platz {p}')
     return f
 

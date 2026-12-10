@@ -14,9 +14,10 @@ import f1db
 import format as fmt
 
 
-def _tgz(eintraege):
+def _tgz(eintraege, kommentar=None):
     puffer = io.BytesIO()
-    with tarfile.open(fileobj=puffer, mode='w:gz') as t:
+    kopf = {'comment': kommentar} if kommentar else {}
+    with tarfile.open(fileobj=puffer, mode='w:gz', format=tarfile.PAX_FORMAT, pax_headers=kopf) as t:
         for name, daten in eintraege.items():
             info = tarfile.TarInfo(name)
             info.size = len(daten)
@@ -119,6 +120,33 @@ class Format(unittest.TestCase):
         dateien, stand = f1db.roh_aus_archiv(tgz, {2026})
         self.assertEqual(stand, 'abc1234')
         self.assertEqual(sorted(dateien), ['drivers/x.yml', 'seasons/2026/races/01-australia/race.yml'])
+
+    def test_roh_archiv_mit_pax_kommentar(self):
+        commit = 'be0925ba638aae1cf02879948f8c54029ee67043'
+        tgz = _tgz({'f1db-main/src/data/seasons/2026/races/01-australia/race.yml': b'round: 1\n'}, commit)
+        dateien, stand = f1db.roh_aus_archiv(tgz, {2026})
+        self.assertEqual(stand, commit[:12])
+        self.assertEqual(sorted(dateien), ['seasons/2026/races/01-australia/race.yml'])
+        self.assertEqual(self.probe['roh']['wurzel_im_archiv'], 'f1db-main/src/data/')
+
+    def test_beste_quali_zeit_q3_vor_q2_vor_q1(self):
+        race = 'round: 1\ndate: 2026-03-08\ntime: 04:00\ncircuitId: melbourne\n'
+        quali = (
+            '- position: 1\n  driverNumber: 63\n  driverId: a\n  constructorId: t\n'
+            '  q1: "1:20.000"\n  q2: "1:19.000"\n  q3: "1:18.000"\n'
+            '- position: 2\n  driverNumber: 12\n  driverId: b\n  constructorId: t\n'
+            '  q1: "1:20.500"\n  q2: "1:19.500"\n  q3:\n'
+            '- position: 3\n  driverNumber: 16\n  driverId: c\n  constructorId: u\n'
+            '  q1: "1:21.000"\n  q2:\n  q3:\n'
+        )
+        dateien = {
+            'seasons/2026/races/01-australia/race.yml': race,
+            'seasons/2026/races/01-australia/qualifying-results.yml': quali,
+        }
+        s = f1db.aus_roh(dateien, 2026)
+        self.assertEqual([e['zeit'] for e in s['rennen'][0]['quali']], ['1:18.000', '1:19.500', '1:21.000'])
+        echt = hilfe.gebaut(2026)['rennen']['1']['quali']['plaetze']
+        self.assertEqual(echt[0]['zeit'], '1:18.518')
 
     def test_pruefsumme(self):
         daten = b'abc'

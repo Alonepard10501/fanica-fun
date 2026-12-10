@@ -157,6 +157,7 @@ def bauen(app, saisons, countries):
             for r in g['rennen']
         ],
         'ergebnisse': {str(runde_von[s]): e for s, e in app['ergebnisse'].items()},
+        'fahrer': [{k: f[k] for k in ('name', 'vorname', 'team')} for f in g['fahrer']],
     }
     return tabellen, referenz, konflikte
 

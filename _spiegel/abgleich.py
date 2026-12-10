@@ -35,14 +35,21 @@ def zeit_app(e, sieger):
     return e['abstand'] or e['zeit'] or ''
 
 
+def _person(s, n, fid, **felder):
+    x = n.fahrer(fid, _info(s, fid))
+    eintrag = {'name': x['name'], **felder}
+    if x['neu']:
+        eintrag['neu'] = True
+    return eintrag
+
+
 def _block(s, n, eintraege, art, jetzt):
     if not eintraege:
         return None
     plaetze = []
     for i, e in enumerate(eintraege):
         zeit = zeit_app(e, i == 0) if art == 'ergebnis' else (e['zeit'] or '')
-        plaetze.append({'name': n.fahrer(e['fahrer'], _info(s, e['fahrer']))['name'],
-                        'team': _team(s, n, e['team']), 'zeit': zeit})
+        plaetze.append(_person(s, n, e['fahrer'], team=_team(s, n, e['team']), zeit=zeit))
     return {'stand': 'endgueltig', 'quelle': 'datensatz', 'wann': jetzt, 'plaetze': plaetze}
 
 
@@ -88,34 +95,34 @@ def _starter(s, n, nummern):
         quelle = r['ergebnis'] or r['quali']
         paare = [(e['fahrer'], e['team']) for e in quelle] if quelle else [(t['fahrer'], t['team']) for t in _aktiv(s, r['runde'])]
         starter[str(r['runde'])] = [
-            {'name': n.fahrer(f, _info(s, f))['name'], 'team': _team(s, n, t),
-             'nr': nummern.get(f, _info(s, f).get('nummer'))}
+            _person(s, n, f, team=_team(s, n, t), nr=nummern.get(f, _info(s, f).get('nummer')))
             for f, t in paare
         ]
     return starter
 
 
-def _aktuelle_runde(s):
-    offen = [r['runde'] for r in s['rennen'] if not r['ergebnis']]
-    if offen:
-        return offen[0]
-    return s['rennen'][-1]['runde'] if s['rennen'] else 0
+def _stammfahrer(s):
+    """Je Team die zwei Fahrer mit den meisten Runden der Saison; vor der Saison alle gemeldeten."""
+    kandidaten = sorted(
+        (t for t in s['teilnehmer'] if not t['test']),
+        key=lambda t: (len(t['runden']), max(t['runden'], default=0)),
+        reverse=True,
+    )
+    gewaehlt, je_team = {}, {}
+    for t in kandidaten:
+        if t['fahrer'] not in gewaehlt and je_team.get(t['team'], 0) < 2:
+            gewaehlt[t['fahrer']] = t['team']
+            je_team[t['team']] = je_team.get(t['team'], 0) + 1
+    reihenfolge = [t['fahrer'] for t in s['teilnehmer']]
+    return sorted(gewaehlt.items(), key=lambda x: reihenfolge.index(x[0]))
 
 
 def _fahrer(s, n, nummern):
-    aktiv = _aktiv(s, _aktuelle_runde(s)) or [t for t in s['teilnehmer'] if not t['test']]
-    team_von = {}
-    for t in aktiv:
-        team_von[t['fahrer']] = t['team']
-    liste = []
-    for fid, tid in team_von.items():
-        x = n.fahrer(fid, _info(s, fid))
-        eintrag = {'name': x['name'], 'vorname': x['vorname'], 'team': _team(s, n, tid),
-                   'nr': nummern.get(fid, _info(s, fid).get('nummer'))}
-        if x['neu']:
-            eintrag['neu'] = True
-        liste.append(eintrag)
-    return liste
+    return [
+        _person(s, n, fid, vorname=n.fahrer(fid, _info(s, fid))['vorname'], team=_team(s, n, tid),
+                nr=nummern.get(fid, _info(s, fid).get('nummer')))
+        for fid, tid in _stammfahrer(s)
+    ]
 
 
 def _wm(s, n):
@@ -125,9 +132,9 @@ def _wm(s, n):
             team_von[e['fahrer']] = e['team']
     return {
         'fahrer': [
-            {'platz': e['platz'], 'name': n.fahrer(e['fahrer'], _info(s, e['fahrer']))['name'],
-             'team': _team(s, n, team_von[e['fahrer']]) if e['fahrer'] in team_von else '',
-             'punkte': e['punkte']}
+            _person(s, n, e['fahrer'], platz=e['platz'],
+                    team=_team(s, n, team_von[e['fahrer']]) if e['fahrer'] in team_von else '',
+                    punkte=e['punkte'])
             for e in s['wm_fahrer']
         ],
         'teams': [{'platz': e['platz'], 'team': _team(s, n, e['team']), 'punkte': e['punkte']} for e in s['wm_teams']],
@@ -217,7 +224,7 @@ def quelle_holen(gewuenscht, jetzt):
         dateien, stand = f1db.roh_holen(kandidaten)
         jahre = _jahre(f1db.jahre_roh(dateien), gewuenscht, jetzt)
         return {j: f1db.aus_roh(dateien, j) for j in jahre}, stand
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         print(f'::warning::Roh-YAML nicht lesbar, Rückfall auf Release: {type(e).__name__}')
     daten, tag = f1db.release_holen()
     jahre = _jahre(f1db.jahre_release(daten), gewuenscht, jetzt)
@@ -250,7 +257,7 @@ def main(argv=None):
     jetzt = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     try:
         saisons, stand = _laden(args, jetzt)
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         print(f'::error::Quelle nicht lesbar: {e!r}')
         return 2
     if not saisons:

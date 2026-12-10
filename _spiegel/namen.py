@@ -2,6 +2,7 @@
 
 import json
 import pathlib
+import unicodedata
 
 TABELLEN = ('fahrer', 'teams', 'strecken')
 ZUSAETZE = (' Jr.', ' Sr.', ' Jr', ' Sr')
@@ -29,8 +30,9 @@ class Namen:
             self.meldungen.append(text)
 
     def nachname_app(self, nachname):
-        """Ein Nachname der Quelle in App-Schreibweise: ohne Zusatz, umgeschrieben, amtlich."""
-        n = nachname.strip()
+        """Ein Nachname der Quelle in App-Schreibweise: ohne Zusatz und Akzente, umgeschrieben, amtlich."""
+        n = unicodedata.normalize('NFKD', nachname.strip())
+        n = ''.join(c for c in n if not unicodedata.combining(c))
         for z in ZUSAETZE:
             if n.endswith(z):
                 n = n[: -len(z)].strip()
@@ -68,8 +70,8 @@ class Namen:
         return stadt, land
 
     def bekannt(self, name):
-        """Wahr, wenn der Name in der Tabelle steht oder als neu erzeugt wurde."""
-        return name in self._bekannt or name in self.neu
+        """Wahr, wenn der Name in der Tabelle steht."""
+        return name in self._bekannt
 
     def team_namen(self):
         """Alle Teamnamen der Tabelle."""

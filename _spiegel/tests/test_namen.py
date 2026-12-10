@@ -6,15 +6,11 @@ import unittest
 import hilfe
 
 
-def _namen_der_ausgabe(d):
-    namen = {f['name'] for f in d['fahrer']}
-    namen |= {s['name'] for liste in d['starter'].values() for s in liste}
-    for r in d['rennen'].values():
-        for block in r.values():
-            if block:
-                namen |= set(hilfe.plaetze_namen(block))
-    namen |= {f['name'] for f in d['wm']['fahrer']}
-    return namen
+def _eintraege(d):
+    e = list(d['fahrer'])
+    e += [s for liste in d['starter'].values() for s in liste]
+    e += [p for r in d['rennen'].values() for b in r.values() if b for p in b['plaetze']]
+    return e + list(d['wm']['fahrer'])
 
 
 class Namen(unittest.TestCase):
@@ -34,33 +30,61 @@ class Namen(unittest.TestCase):
         for jahr in (2026, 2027):
             n = hilfe.namen()
             d = hilfe.abgleich.saison_bauen(hilfe.saison_roh(jahr), n, hilfe.JETZT)
-            for name in _namen_der_ausgabe(d):
-                self.assertTrue(n.bekannt(name), f'{jahr}: {name}')
-            for f in d['fahrer']:
-                self.assertEqual(f.get('neu', False), f['name'] in n.neu, f['name'])
+            for e in _eintraege(d):
+                self.assertEqual(e.get('neu', False), not n.bekannt(e['name']), f'{jahr}: {e}')
+                self.assertEqual(e.get('neu', False), e['name'] in n.neu, f'{jahr}: {e}')
 
     def test_2026_neu_sind_nur_die_ersatzfahrer_ausserhalb_der_app_daten(self):
         n = hilfe.namen()
         d = hilfe.abgleich.saison_bauen(hilfe.saison_roh(2026), n, hilfe.JETZT)
-        self.assertEqual(n.neu, {'Tsunoda', 'Câmara', 'Hirakawa'})
+        self.assertEqual(n.neu, {'Tsunoda', 'Camara', 'Hirakawa'})
         self.assertEqual(len(n.meldungen), 3)
-        self.assertNotIn('Ocon', {f['name'] for f in d['fahrer']})
-        camara = next(f for f in d['fahrer'] if f['name'] == 'Câmara')
-        self.assertEqual((camara['vorname'], camara['team'], camara.get('neu')), ('Rafael', 'Haas', True))
-        self.assertIn('Tsunoda', [s['name'] for s in d['starter']['12']])
-        self.assertIn('Hirakawa', hilfe.plaetze_namen(d['rennen']['19']['ergebnis'])[:10])
+        tsunoda = next(s for s in d['starter']['12'] if s['name'] == 'Tsunoda')
+        self.assertEqual((tsunoda['team'], tsunoda.get('neu')), ('Racing Bulls', True))
+        hirakawa = next(p for p in d['rennen']['19']['ergebnis']['plaetze'] if p['name'] == 'Hirakawa')
+        self.assertEqual((hirakawa['team'], hirakawa.get('neu')), ('Haas', True))
+        camara = next(f for f in d['wm']['fahrer'] if f['name'] == 'Camara')
+        self.assertTrue(camara.get('neu'))
 
-    def test_neuling_2027_bekommt_kennzeichen(self):
+    def test_fahrerliste_2026_wie_grunddaten(self):
+        d = hilfe.gebaut(2026)
+        spiegel = sorted((f['name'], f['vorname'], f['team']) for f in d['fahrer'])
+        app = sorted((f['name'], f['vorname'], f['team']) for f in hilfe.referenz()['fahrer'])
+        self.assertEqual(len(app), 22)
+        self.assertEqual(spiegel, app)
+        self.assertFalse(any(f.get('neu') for f in d['fahrer']))
+
+    def test_neuling_2027_ohne_akzent_wie_jolpica(self):
         n = hilfe.namen()
         d = hilfe.abgleich.saison_bauen(hilfe.saison_roh(2027), n, hilfe.JETZT)
         neu = [f for f in d['fahrer'] if f.get('neu')]
-        self.assertEqual([(f['name'], f['vorname']) for f in neu], [('Câmara', 'Rafael')])
-        self.assertTrue(any('Câmara' in m for m in n.meldungen))
+        self.assertEqual([(f['name'], f['vorname']) for f in neu], [('Camara', 'Rafael')])
+        self.assertTrue(any('Camara' in m for m in n.meldungen))
+        namen = {e['name'] for e in _eintraege(d)}
+        self.assertNotIn('Câmara', namen)
+
+    def test_akzente_der_tabelle_bleiben(self):
+        for jahr in (2026, 2027):
+            namen = {e['name'] for e in _eintraege(hilfe.gebaut(jahr))}
+            self.assertIn('Hülkenberg', namen)
+            self.assertIn('Pérez', namen)
+            self.assertNotIn('Hulkenberg', namen)
+            self.assertNotIn('Perez', namen)
+
+    def test_neuer_name_haengt_nicht_an_der_tabelle(self):
+        tab = hilfe.namen_modul.tabellen_laden(hilfe.TABELLEN)
+        self.assertNotIn('rafael-camara', tab['fahrer']['ids'])
+        tab['fahrer']['ids'] = {}
+        n = hilfe.namen_modul.Namen(tab)
+        info = {'vorname': 'Rafael', 'nachname': 'Câmara', 'nummer': 50}
+        self.assertEqual(n.fahrer('rafael-camara', info), {'name': 'Camara', 'vorname': 'Rafael', 'neu': True})
 
     def test_neue_namen_in_app_schreibweise(self):
         n = hilfe.namen()
         self.assertEqual(n.fahrer('x-1', {'vorname': 'Carlos', 'nachname': 'Sainz Jr.', 'nummer': 55})['name'], 'Sainz')
         self.assertEqual(n.fahrer('x-2', {'vorname': 'Nico', 'nachname': 'Hulkenberg', 'nummer': 27})['name'], 'Hülkenberg')
+        self.assertEqual(n.fahrer('x-4', {'vorname': 'Nico', 'nachname': 'Hülkenberg', 'nummer': 27})['name'], 'Hülkenberg')
+        self.assertEqual(n.fahrer('x-5', {'vorname': 'Sergio', 'nachname': 'Pérez', 'nummer': 11})['name'], 'Pérez')
         self.assertEqual(n.fahrer('x-3', {'vorname': 'Gabriel', 'nachname': 'Bortoletto', 'nummer': 5})['name'], 'Bortoleto')
         self.assertTrue(n.fahrer('x-3', {'vorname': 'Gabriel', 'nachname': 'Bortoletto', 'nummer': 5})['neu'])
 

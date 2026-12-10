@@ -9,12 +9,12 @@ MAX_ABSAGEN = 3
 TOP = 10
 
 
-def _alle_namen(d):
-    namen = [f['name'] for f in d['fahrer']]
-    namen += [s['name'] for liste in d['starter'].values() for s in liste]
-    namen += [p['name'] for r in d['rennen'].values() for b in r.values() if b for p in b['plaetze']]
-    namen += [f['name'] for f in d['wm']['fahrer']]
-    return namen
+def _alle_eintraege(d):
+    e = list(d['fahrer'])
+    e += [s for liste in d['starter'].values() for s in liste]
+    e += [p for r in d['rennen'].values() for b in r.values() if b for p in b['plaetze']]
+    e += list(d['wm']['fahrer'])
+    return e
 
 
 def _nach_ort(kalender):
@@ -62,7 +62,8 @@ def _bloecke_erhalten(d, alt):
 def pruefen(d, alt, bekannt):
     """Liste der Gründe, warum d nicht geschrieben werden darf; leer heißt plausibel.
 
-    alt ist der bisherige Stand derselben Saison oder None, bekannt prüft einen Fahrernamen.
+    alt ist der bisherige Stand derselben Saison oder None; bekannt prüft, ob ein Fahrername in der Tabelle steht.
+    Jeder Name ohne Kennzeichen neu muss in der Tabelle stehen.
     """
     f = []
     if len(d['kalender']) < MIN_RENNEN:
@@ -83,7 +84,6 @@ def pruefen(d, alt, bekannt):
             for x, n in Counter(top).items():
                 if n > 1:
                     f.append(f'Runde {runde} {name}: {x} doppelt')
-    for name in sorted(set(_alle_namen(d))):
-        if not bekannt(name):
-            f.append(f'unbekannter Name ohne Kennzeichen: {name}')
+    for name in sorted({e['name'] for e in _alle_eintraege(d) if not e.get('neu') and not bekannt(e['name'])}):
+        f.append(f'unbekannter Name ohne Kennzeichen: {name}')
     return f

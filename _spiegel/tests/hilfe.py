@@ -1,6 +1,7 @@
 """Gemeinsame Pfade und Helfer der Spiegel-Tests."""
 
 import datetime
+import importlib
 import json
 import os
 import pathlib
@@ -17,9 +18,9 @@ JETZT = '2026-12-10T12:00:00Z'
 
 sys.path.insert(0, str(SPIEGEL))
 
-import abgleich  # noqa: E402
-import f1db  # noqa: E402
-import namen as namen_modul  # noqa: E402
+abgleich = importlib.import_module('abgleich')
+f1db = importlib.import_module('f1db')
+namen_modul = importlib.import_module('namen')
 
 MAIL = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 
