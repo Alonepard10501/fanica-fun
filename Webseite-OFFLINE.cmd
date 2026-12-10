@@ -5,6 +5,7 @@ cd /d "%~dp0"
 if not exist index.html (echo Die Webseite ist bereits offline. & pause & exit /b 0)
 git mv index.html webseite-pause.html
 git commit -m "Webseite offline genommen"
+git pull --rebase --autostash
 git push
 echo.
 echo FERTIG - die Webseite ist in 1-2 Minuten offline (Adresse zeigt dann "404").

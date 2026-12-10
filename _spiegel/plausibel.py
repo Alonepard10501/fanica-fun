@@ -1,10 +1,11 @@
 """Plausibilitätsprüfung einer Saisondatei vor dem Schreiben."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 
 MIN_RENNEN = 5
 MIN_FAHRER = 15
 MAX_JE_TEAM = 2
+MAX_ABSAGEN = 3
 TOP = 10
 
 
@@ -16,6 +17,48 @@ def _alle_namen(d):
     return namen
 
 
+def _nach_ort(kalender):
+    orte = defaultdict(list)
+    for k in sorted(kalender, key=lambda k: k['datum']):
+        orte[k['stadt']].append(k)
+    return orte
+
+
+def _hat_daten(d, runde):
+    return any((d.get('rennen') or {}).get(str(runde), {}).values())
+
+
+def absagen(d, alt):
+    """Abgesagte Rennen gegenüber dem alten Stand und die Gründe, warum das Verschwinden unplausibel ist.
+
+    Abgesagt ist ein Rennen, das im alten Stand ohne Ergebnis, Quali und Startaufstellung stand
+    und in der Quelle fehlt; höchstens MAX_ABSAGEN auf einmal.
+    """
+    if not alt:
+        return [], []
+    neu = _nach_ort(d['kalender'])
+    weg = []
+    for ort, liste in _nach_ort(alt.get('kalender', [])).items():
+        weg += liste[len(neu.get(ort, [])):]
+    fehler = [f'Rennen mit Ergebnis verschwunden: {k["stadt"]}' for k in weg if _hat_daten(alt, k['runde'])]
+    if len(weg) > MAX_ABSAGEN:
+        fehler.append(f'{len(weg)} Rennen auf einmal verschwunden')
+    if fehler:
+        return [], fehler
+    return [f'{k["stadt"]} ({k["datum"]})' for k in weg], []
+
+
+def _bloecke_erhalten(d, alt):
+    f = []
+    neu = _nach_ort(d['kalender'])
+    for ort, liste in _nach_ort(alt.get('kalender', [])).items():
+        for alt_k, neu_k in zip(liste, neu.get(ort, [])):
+            for name, b in ((alt.get('rennen') or {}).get(str(alt_k['runde'])) or {}).items():
+                if b and not (d['rennen'].get(str(neu_k['runde'])) or {}).get(name):
+                    f.append(f'{ort}: {name} verschwunden')
+    return f
+
+
 def pruefen(d, alt, bekannt):
     """Liste der Gründe, warum d nicht geschrieben werden darf; leer heißt plausibel.
 
@@ -25,14 +68,8 @@ def pruefen(d, alt, bekannt):
     if len(d['kalender']) < MIN_RENNEN:
         f.append(f'nur {len(d["kalender"])} Rennen')
     if alt:
-        neu = Counter(k['stadt'] for k in d['kalender'])
-        for ort, n in Counter(k['stadt'] for k in alt.get('kalender', [])).items():
-            if neu[ort] < n:
-                f.append(f'Rennen verschwunden: {ort}')
-        for runde, bloecke in (alt.get('rennen') or {}).items():
-            for name, b in bloecke.items():
-                if b and not (d['rennen'].get(runde) or {}).get(name):
-                    f.append(f'Runde {runde}: {name} verschwunden')
+        f += absagen(d, alt)[1]
+        f += _bloecke_erhalten(d, alt)
     if len(d['fahrer']) < MIN_FAHRER:
         f.append(f'nur {len(d["fahrer"])} Fahrer')
     for team, n in Counter(x['team'] for x in d['fahrer']).items():

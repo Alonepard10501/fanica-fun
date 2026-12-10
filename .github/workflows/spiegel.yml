@@ -1,0 +1,46 @@
+name: Datenspiegel
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: datenspiegel
+  cancel-in-progress: false
+
+jobs:
+  spiegel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Repo holen
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 20
+
+      - name: Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: PyYAML gepinnt
+        run: python -m pip install --disable-pip-version-check --require-hashes -r _spiegel/requirements.txt
+
+      - name: Tests
+        run: python -m unittest discover -s _spiegel/tests -t _spiegel/tests
+
+      - name: Spiegel
+        id: lauf
+        run: python _spiegel/lauf.py --push ${{ github.event_name == 'workflow_dispatch' && '--immer' || '' }}
+
+      - name: Pages-Bau anstossen
+        if: steps.lauf.outputs.commit == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent

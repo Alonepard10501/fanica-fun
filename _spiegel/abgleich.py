@@ -178,7 +178,8 @@ def lauf(ziel, saisons, tabellen, jetzt, datenstand=''):
         if fehler:
             ergebnis[jahr] = 'abgelehnt: ' + '; '.join(fehler)
             continue
-        meldungen += [m for m in n.meldungen if m not in meldungen]
+        neue = n.meldungen + [f'Abgesagt: {a}' for a in plausibel.absagen(d, alt)[0]]
+        meldungen += [m for m in neue if m not in meldungen]
         if fmt.schreiben(pfad, d):
             ergebnis[jahr] = 'geschrieben'
             geaendert = True
@@ -209,6 +210,20 @@ def _jahre(verfuegbar, gewuenscht, jetzt):
     return [j for j in (jetzt.year, jetzt.year + 1) if j in verfuegbar and j >= ERSTES_JAHR]
 
 
+def quelle_holen(gewuenscht, jetzt):
+    """Lädt die Saisons aus dem Netz: erst die Roh-YAML, bei jedem Fehler das Release."""
+    kandidaten = list(gewuenscht or (jetzt.year, jetzt.year + 1))
+    try:
+        dateien, stand = f1db.roh_holen(kandidaten)
+        jahre = _jahre(f1db.jahre_roh(dateien), gewuenscht, jetzt)
+        return {j: f1db.aus_roh(dateien, j) for j in jahre}, stand
+    except Exception as e:  # noqa: BLE001
+        print(f'::warning::Roh-YAML nicht lesbar, Rückfall auf Release: {type(e).__name__}')
+    daten, tag = f1db.release_holen()
+    jahre = _jahre(f1db.jahre_release(daten), gewuenscht, jetzt)
+    return {j: f1db.aus_release(daten, j) for j in jahre}, tag
+
+
 def _laden(args, jetzt):
     if args.roh:
         dateien = f1db.ordner_lesen(args.roh)
@@ -218,16 +233,7 @@ def _laden(args, jetzt):
         daten = fmt.lesen(args.release)
         jahre = _jahre(f1db.jahre_release(daten), args.jahre, jetzt)
         return {j: f1db.aus_release(daten, j) for j in jahre}, 'lokal'
-    kandidaten = [j for j in (args.jahre or (jetzt.year, jetzt.year + 1))]
-    try:
-        dateien, stand = f1db.roh_holen(kandidaten)
-        jahre = _jahre(f1db.jahre_roh(dateien), args.jahre, jetzt)
-        return {j: f1db.aus_roh(dateien, j) for j in jahre}, stand
-    except Exception as e:  # noqa: BLE001
-        print(f'::warning::Roh-YAML nicht lesbar, Rückfall auf Release: {e!r}')
-    daten, tag = f1db.release_holen()
-    jahre = _jahre(f1db.jahre_release(daten), args.jahre, jetzt)
-    return {j: f1db.aus_release(daten, j) for j in jahre}, tag
+    return quelle_holen(args.jahre, jetzt)
 
 
 def main(argv=None):
