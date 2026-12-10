@@ -382,7 +382,7 @@
       <div class="fair" style="margin-top:12px">
         <span data-i>imp_verantw</span><br>
         <span id="imp_name"></span><br>
-        <span id="imp_ort"></span><br>
+        <span data-i>imp_anschrift</span><br>
         <span data-i>imp_kontakt</span><br><br>
         <span data-i>imp_hinweis</span>
       </div>
@@ -404,7 +404,6 @@
 // ============================================================
 const IMPRESSUM = {
   name: "Falk Carstensen",
-         // (kein Ort, keine Straße, keine PLZ — Falk 19.07.)
 };
 const T = {
  de: {
@@ -447,7 +446,7 @@ const T = {
   kt_ph_name:"Dein Name (optional)", kt_ph_mail:"Deine E-Mail für die Antwort (optional)", kt_ph_text:"Deine Nachricht …",
   fuss:"FanicaFun.de — private Tipprunde", ds:"Datenschutz", ql:"Datenquellen &amp; Lizenzen", imp_link:"Impressum",
   studio_link:"Entwicklerstudio ↗",
-  imp_titel:"Impressum", imp_verantw:"Verantwortlich für diese Seite:",
+  imp_titel:"Impressum", imp_verantw:"Verantwortlich für diese Seite:", imp_anschrift:"Anschrift: <a href=\"https://alonepard10501.github.io/fanica/impressum.html\">Impressum der Entwicklerseite</a>",
   imp_kontakt:"Kontakt: fanicafuntipp@gmail.com oder über das Kontaktformular.", imp_hinweis:"FaNiCa Fun ist eine private, inoffizielle Fan-App ohne Verbindung zur Formula One Group."
  },
  en: {
@@ -490,7 +489,7 @@ const T = {
   kt_ph_name:"Your name (optional)", kt_ph_mail:"Your e-mail for a reply (optional)", kt_ph_text:"Your message …",
   fuss:"FanicaFun.de — private prediction league", ds:"Privacy", ql:"Data sources &amp; licences", imp_link:"Legal notice",
   studio_link:"Developer studio ↗",
-  imp_titel:"Legal notice", imp_verantw:"Responsible for this site:",
+  imp_titel:"Legal notice", imp_verantw:"Responsible for this site:", imp_anschrift:"Address: <a href=\"https://alonepard10501.github.io/fanica/impressum.html\">legal notice of the developer site</a>",
   imp_kontakt:"Contact: fanicafuntipp@gmail.com or via the contact form.", imp_hinweis:"FaNiCa Fun is a private, unofficial fan app with no affiliation to the Formula One Group."
  }
 };
@@ -546,7 +545,6 @@ function kontaktSenden() {
 }
 sprache(spr);
 document.getElementById("imp_name").textContent = IMPRESSUM.name;
-document.getElementById("imp_ort").textContent = IMPRESSUM.ort;
 
 // Countdown lebendig
 let cds = 2*3600 + 41*60 + 37;
