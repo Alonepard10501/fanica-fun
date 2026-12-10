@@ -533,12 +533,10 @@ function kontaktSenden() {
   if (Date.now() - letzte < 60000) return;              // hoechstens 1 Nachricht pro Minute
   const name = document.getElementById("kt_name").value.trim();
   const mail = document.getElementById("kt_mail").value.trim();
-  const inhalt = "Von: " + (name || "-") + " <" + (mail || "-") + ">\n\n" + txt;
   fetch("https://script.google.com/macros/s/AKfycbzVO5gaFCZ2ALAhpjNiG6cI7_mdhvMs6gHZcHr3wy7h4n9YLyyUrwbJkMzDhydae_gb/exec", {
     method: "POST", mode: "no-cors",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ schluessel: "FF-2026-QN7RK4TZ", an: atob("ZmFuaWNhZnVudGlwcEBnbWFpbC5jb20="),
-                           betreff: "FaNiCa Webseite — Kontakt", text: inhalt })
+    body: JSON.stringify({ art: "kontakt", name: name, mail: mail, text: txt })
   }).catch(() => {});
   try { localStorage.setItem("fanica_kontakt", "" + Date.now()); } catch(e) {}
   document.getElementById("kt_text").value = "";
