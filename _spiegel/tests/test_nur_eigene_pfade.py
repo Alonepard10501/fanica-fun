@@ -4,6 +4,7 @@ import pathlib
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 import lauf
 
@@ -90,6 +91,34 @@ class NurEigenePfade(unittest.TestCase):
         self.assertTrue(lauf.committen(self.repo, 'Spiegel: Test', push=True))
         log = git(self.fern, 'log', '--format=%s', 'main').splitlines()
         self.assertEqual(log[:2], ['Spiegel: Test', 'Webseite angepasst'])
+
+    def _stand(self, text):
+        (self.repo / 'spiegel' / 'v1' / 'stand.json').write_text(text, encoding='utf-8')
+
+    def test_nur_ausfall_ergibt_keinen_commit(self):
+        self._stand('{"a": 1}')
+        lauf.committen(self.repo, 'Spiegel: Grund')
+        vorher = git(self.repo, 'rev-parse', 'HEAD')
+        self._stand('{"a": 1, "ausfall": {"seit": "2026-12-11T12:00:00Z", "grund": "nicht erreichbar"}}')
+        self.assertFalse(lauf.committen(self.repo, 'Spiegel: Test'))
+        self._stand('{"a": 1, "ausfall": {"seit": "2026-12-11T12:00:00Z", "grund": "Zeitüberschreitung"}}')
+        self.assertFalse(lauf.committen(self.repo, 'Spiegel: Test'))
+        self._stand('{"a": 1}')
+        self.assertFalse(lauf.committen(self.repo, 'Spiegel: Test'))
+        self.assertEqual(git(self.repo, 'rev-parse', 'HEAD'), vorher)
+
+    def test_ausfall_kommt_mit_einer_echten_aenderung_mit(self):
+        self._stand('{"a": 1}')
+        lauf.committen(self.repo, 'Spiegel: Grund')
+        self._stand('{"a": 1, "lebenszeichen": "2026-12-17T12:00:00Z", "ausfall": {"seit": "x", "grund": "y"}}')
+        self.assertTrue(lauf.committen(self.repo, 'Spiegel: Test'))
+        self.assertIn('ausfall', git(self.repo, 'show', 'HEAD:spiegel/v1/stand.json'))
+
+    def test_gescheiterter_push_meldet_false(self):
+        git(self.repo, 'remote', 'set-url', 'origin', str(pathlib.Path(self._tmp.name) / 'gibt-es-nicht.git'))
+        self._spiegel_aendern('{"a": 5}')
+        with mock.patch.object(lauf.time, 'sleep'):
+            self.assertFalse(lauf.committen(self.repo, 'Spiegel: Test', push=True))
 
 
 if __name__ == '__main__':

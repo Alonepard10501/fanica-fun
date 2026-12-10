@@ -152,12 +152,42 @@ def _git(repo, *args):
                           timeout=GIT_ZEITLIMIT)
 
 
+STAND_PFAD = 'spiegel/v1/stand.json'
+
+
+def _ohne_ausfall(text):
+    try:
+        d = json.loads(text)
+    except ValueError:
+        return None
+    if isinstance(d, dict):
+        d.pop('ausfall', None)
+    return d
+
+
+def nur_ausfall_geaendert(repo):
+    """Wahr, wenn sich unter spiegel/ nur der Ausfall-Eintrag in stand.json geändert hat."""
+    zeilen = [z for z in _git(repo, 'status', '--porcelain', '--', EIGENER_PFAD).stdout.splitlines() if z.strip()]
+    if [z[3:] for z in zeilen] != [STAND_PFAD] or not zeilen[0].startswith(' M'):
+        return False
+    vorher = _git(repo, 'show', f'HEAD:{STAND_PFAD}')
+    if vorher.returncode:
+        return False
+    jetzt = (pathlib.Path(repo) / STAND_PFAD).read_text(encoding='utf-8')
+    alt = _ohne_ausfall(vorher.stdout)
+    return alt is not None and alt == _ohne_ausfall(jetzt)
+
+
 def committen(repo, nachricht, push=False):
     """Committet Änderungen unter spiegel/ als Bot, höchstens einmal; mit push vorher pull --rebase.
 
-    Ist außerhalb von spiegel/ schon etwas gestagt, wird nichts committet. Wahr bei neuem Commit.
+    Ist außerhalb von spiegel/ schon etwas gestagt oder hat sich nur der Ausfall geändert, wird nichts
+    committet. Wahr, wenn ein neuer Commit entstanden und, falls verlangt, gepusht ist.
     """
     if not _git(repo, 'status', '--porcelain', '--', EIGENER_PFAD).stdout.strip():
+        return False
+    if nur_ausfall_geaendert(repo):
+        print('Nur der Ausfall hat sich geändert, kein Commit')
         return False
     vorher = [p for p in _git(repo, 'diff', '--cached', '--name-only').stdout.split('\n') if p]
     if any(not p.startswith(EIGENER_PFAD) for p in vorher):
@@ -183,6 +213,7 @@ def committen(repo, nachricht, push=False):
             time.sleep(2 * (versuch + 1))
         else:
             print('::warning::Push nach Wiederholungen gescheitert; der nächste Lauf versucht es erneut')
+            return False
     return True
 
 

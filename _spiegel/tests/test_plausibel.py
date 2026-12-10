@@ -19,15 +19,22 @@ class Plausibel(unittest.TestCase):
         d = hilfe.abgleich.saison_bauen(saison, n, hilfe.JETZT)
         return plausibel.pruefen(d, alt, n.bekannt)
 
-    def _lauf_mit_altem_stand(self, kaputt):
+    def _lauf_mit_altem_stand(self, kaputt, jahr=2026):
         with tempfile.TemporaryDirectory() as tmp:
             ziel = pathlib.Path(tmp)
-            erst = hilfe.abgleich.lauf(ziel, {2026: self.saison}, hilfe.TABELLEN, hilfe.JETZT)
-            self.assertEqual(erst[2026], 'geschrieben')
+            gut = self.saison if jahr == 2026 else hilfe.saison_roh(jahr)
+            erst = hilfe.abgleich.lauf(ziel, {jahr: gut}, hilfe.TABELLEN, hilfe.JETZT)
+            self.assertEqual(erst[jahr], 'geschrieben')
             vorher = {p.name: p.read_bytes() for p in ziel.iterdir()}
-            zweit = hilfe.abgleich.lauf(ziel, {2026: kaputt}, hilfe.TABELLEN, '2026-12-11T12:00:00Z')
+            zweit = hilfe.abgleich.lauf(ziel, {jahr: kaputt}, hilfe.TABELLEN, '2026-12-11T12:00:00Z')
             nachher = {p.name: p.read_bytes() for p in ziel.iterdir()}
             return zweit, vorher, nachher
+
+    def _abgelehnt_und_unveraendert(self, kaputt, jahr, erwartet):
+        ergebnis, vorher, nachher = self._lauf_mit_altem_stand(kaputt, jahr)
+        self.assertTrue(ergebnis[jahr].startswith('abgelehnt'), ergebnis)
+        self.assertIn(erwartet, ergebnis[jahr])
+        self.assertEqual(vorher, nachher)
 
     def test_echte_saison_ist_plausibel(self):
         self.assertEqual(self._fehler(self.saison), [])
@@ -60,15 +67,45 @@ class Plausibel(unittest.TestCase):
 
     def test_drei_fahrer_in_einem_team(self):
         s = copy.deepcopy(self.saison)
-        for t in s['teilnehmer']:
-            if t['fahrer'] == 'max-verstappen':
-                t['team'] = 'mercedes'
-        d = hilfe.gebaut(2026, quelle=s)
-        self.assertEqual([f['team'] for f in d['fahrer']].count('Mercedes'), 2)
-        d['fahrer'].append(dict(d['fahrer'][0], name='Verstappen', team='Mercedes'))
-        d['fahrer'].append(dict(d['fahrer'][0], name='Russell', team='Mercedes'))
+        for x in s['teilnehmer']:
+            if x['fahrer'] == 'max-verstappen':
+                x['team'] = 'mercedes'
+        s['rennen'][0]['ergebnis'][2] = dict(s['rennen'][0]['ergebnis'][2], team='mercedes')
+        self._abgelehnt_und_unveraendert(s, 2026, 'mercedes mit 3 Fahrern')
+
+    def test_drei_fahrer_je_team_teilnehmer_2026(self):
+        s = copy.deepcopy(self.saison)
+        for x in s['teilnehmer']:
+            if x['fahrer'] == 'max-verstappen':
+                x['team'] = 'mercedes'
+        self._abgelehnt_und_unveraendert(s, 2026, 'Runde 1 Teilnehmer: mercedes mit 3 Fahrern')
+
+    def test_drei_fahrer_je_team_ergebnis_runde_1(self):
+        s = copy.deepcopy(self.saison)
+        s['rennen'][0]['ergebnis'][2] = dict(s['rennen'][0]['ergebnis'][2], team='mercedes')
+        self._abgelehnt_und_unveraendert(s, 2026, 'Runde 1 ergebnis: Mercedes mit 3 Fahrern')
+
+    def test_drei_fahrer_je_team_quali_und_grid(self):
+        s = copy.deepcopy(self.saison)
+        s['rennen'][1]['quali'][5] = dict(s['rennen'][1]['quali'][5], team='mercedes')
+        s['rennen'][1]['grid'][5] = dict(s['rennen'][1]['grid'][5], team='mercedes')
+        ergebnis, vorher, nachher = self._lauf_mit_altem_stand(s)
+        self.assertIn('Runde 2 quali: Mercedes mit 3 Fahrern', ergebnis[2026])
+        self.assertIn('Runde 2 grid: Mercedes mit 3 Fahrern', ergebnis[2026])
+        self.assertEqual(vorher, nachher)
+
+    def test_drei_fahrer_je_team_teilnehmer_2027(self):
+        s = copy.deepcopy(hilfe.saison_roh(2027))
+        for x in s['teilnehmer']:
+            if x['fahrer'] == 'max-verstappen':
+                x['team'] = 'mercedes'
+        self._abgelehnt_und_unveraendert(s, 2027, 'mercedes mit 3 Fahrern')
+
+    def test_drei_fahrer_je_team_starter(self):
+        d = hilfe.gebaut(2027)
+        d['starter']['1'][0]['team'] = d['starter']['1'][2]['team'] = d['starter']['1'][1]['team']
         f = plausibel.pruefen(d, None, hilfe.namen().bekannt)
-        self.assertTrue(any('Mercedes' in x for x in f), f)
+        self.assertTrue(any(x.startswith('Runde 1 starter:') for x in f), f)
 
     def test_zu_wenige_fahrer(self):
         s = copy.deepcopy(self.saison)

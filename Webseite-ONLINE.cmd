@@ -5,6 +5,7 @@ if not exist webseite-pause.html (echo Die Webseite ist bereits online. & pause 
 git mv webseite-pause.html index.html
 git commit -m "Webseite wieder online"
 git pull --rebase --autostash
+if errorlevel 1 (git rebase --abort & echo FEHLER & pause & exit /b 1)
 git push
 echo.
 echo FERTIG - die Webseite ist in 1-2 Minuten wieder online:

@@ -210,8 +210,8 @@ def aus_roh(dateien, jahr):
     rennen = []
     for o in ordner:
         r = lies(f'{basis}races/{o}/race.yml')
-        if not r:
-            continue
+        if not isinstance(r, dict) or not r.get('round'):
+            raise ValueError(f'race.yml fehlt oder ist unlesbar: {jahr}/{o}')
         rennen.append(_rennen(
             r,
             lies(f'{basis}races/{o}/race-results.yml'),
@@ -288,24 +288,39 @@ def jahre_release(daten):
     return sorted(s['year'] for s in daten['seasons'])
 
 
+def _rennordner(rel):
+    return len(rel) == 4 and rel[0] == 'seasons' and rel[2] == 'races' and rel[3] != ''
+
+
 def ordner_lesen(pfad, jahre=None):
-    """Die YAML-Dateien eines src/data-Ordners als Pfad-Text-Tabelle; mit jahre nur diese Saisons."""
+    """Die YAML-Dateien eines src/data-Ordners als Pfad-Text-Tabelle; mit jahre nur diese Saisons.
+
+    Jeder Rennordner steht zusätzlich als '<pfad>/' mit leerem Text darin.
+    """
     wurzel = pathlib.Path(pfad)
     if jahre is None:
         teile = [wurzel]
     else:
         teile = [wurzel / o for o in STAMMORDNER] + [wurzel / 'seasons' / str(j) for j in jahre]
-    return {p.relative_to(wurzel).as_posix(): p.read_text(encoding='utf-8')
-            for t in teile if t.is_dir() for p in t.rglob('*.yml')}
+    dateien = {p.relative_to(wurzel).as_posix(): p.read_text(encoding='utf-8')
+               for t in teile if t.is_dir() for p in t.rglob('*.yml')}
+    for o in wurzel.glob('seasons/*/races/*'):
+        rel = o.relative_to(wurzel).as_posix().split('/')
+        if o.is_dir() and _rennordner(rel) and (jahre is None or rel[1] in {str(j) for j in jahre}):
+            dateien['/'.join(rel) + '/'] = ''
+    return dateien
 
 
 def roh_aus_archiv(daten, jahre):
-    """Die benötigten YAML-Dateien aus dem tar.gz des Hauptzweigs; dazu die Commit-Kennung."""
+    """Die benötigten YAML-Dateien und Rennordner aus dem tar.gz des Hauptzweigs; dazu die Commit-Kennung."""
     dateien, stand = {}, ''
     jahre = {str(j) for j in jahre}
     with tarfile.open(fileobj=io.BytesIO(daten), mode='r:gz') as t:
         for m in t:
-            teile = m.name.split('/')
+            teile = m.name.rstrip('/').split('/')
+            if m.isdir() and teile[1:3] == ['src', 'data'] and _rennordner(teile[3:]) and teile[4] in jahre:
+                dateien['/'.join(teile[3:]) + '/'] = ''
+                continue
             if not m.isfile() or len(teile) < 5 or teile[1:3] != ['src', 'data'] or not m.name.endswith('.yml'):
                 continue
             rel = teile[3:]

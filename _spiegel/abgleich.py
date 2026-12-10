@@ -14,6 +14,7 @@ SPIEGEL = pathlib.Path(__file__).resolve().parent
 ZIEL = SPIEGEL.parent / 'spiegel' / 'v1'
 TABELLEN = SPIEGEL / 'tabellen'
 ERSTES_JAHR = 2026
+BESTAETIGEN = datetime.timedelta(hours=1)
 
 
 def _info(s, fid):
@@ -162,52 +163,80 @@ def saison_bauen(s, n, jetzt, alt=None):
     }
 
 
+def _zeit(text):
+    return datetime.datetime.strptime(text, '%Y-%m-%dT%H:%M:%SZ')
+
+
+def _stand_meldungen(meldungen, eintraege):
+    m = list(meldungen)
+    for e in eintraege.values():
+        m += [f'Abgesagt: {a}' for a in e.get('absagen', [])]
+        m += [f'Absage unbestätigt: {a}' for a in (e.get('absagen_offen') or {}).get('orte', [])]
+    return list(dict.fromkeys(m))
+
+
 def lauf(ziel, saisons, tabellen, jetzt, datenstand=''):
     """Prüft und schreibt je Saison; unplausible Saisons lassen den alten Stand stehen.
 
-    Gibt je Jahr 'geschrieben', 'unveraendert' oder 'abgelehnt: <Gründe>' zurück.
+    Eine Absage wird erst geschrieben, wenn zwei Läufe im Abstand von mindestens BESTAETIGEN
+    dieselbe zeigen. Gibt je Jahr 'geschrieben', 'unveraendert', 'wartet: <Absagen>' oder
+    'abgelehnt: <Gründe>' zurück.
     """
     ziel = pathlib.Path(ziel)
     tab = namen_modul.tabellen_laden(tabellen)
     stand_alt = fmt.lesen(ziel / 'stand.json') or {}
     eintraege = {e['saison']: e for e in stand_alt.get('saisons', [])}
-    ergebnis, meldungen, geaendert = {}, [], False
+    ergebnis, meldungen, geschrieben = {}, [], False
     for jahr in sorted(saisons):
         n = namen_modul.Namen(tab)
         pfad = ziel / f'{jahr}.json'
         alt = fmt.lesen(pfad)
+        eintrag = dict(eintraege.get(jahr) or {'saison': jahr, 'datei': pfad.name})
+        hoechst = eintrag.get('hoechststand')
         try:
             d = saison_bauen(saisons[jahr], n, jetzt, alt)
         except (KeyError, ValueError, TypeError, AttributeError) as e:
             ergebnis[jahr] = f'abgelehnt: Daten unlesbar ({e!r})'
             continue
-        fehler = fmt.schema_fehler(d) + plausibel.pruefen(d, alt, n.bekannt)
+        fehler = fmt.schema_fehler(d) + plausibel.pruefen(d, alt, n.bekannt, hoechst, saisons[jahr])
         if fehler:
             ergebnis[jahr] = 'abgelehnt: ' + '; '.join(fehler)
             continue
-        neue = n.meldungen + [f'Abgesagt: {a}' for a in plausibel.absagen(d, alt)[0]]
-        meldungen += [m for m in neue if m not in meldungen]
+        meldungen += n.meldungen
+        weg = plausibel.absagen(d, alt, hoechst)[0]
+        offen = eintrag.get('absagen_offen')
+        gleich = bool(offen) and offen['orte'] == weg
+        if weg and not (gleich and _zeit(jetzt) - _zeit(offen['seit']) >= BESTAETIGEN):
+            if not gleich:
+                eintrag['absagen_offen'] = {'orte': weg, 'seit': jetzt}
+            eintraege[jahr] = eintrag
+            ergebnis[jahr] = 'wartet: Absage unbestätigt (' + ', '.join(weg) + ')'
+            continue
+        eintrag.pop('absagen_offen', None)
+        if weg:
+            eintrag['absagen'] = eintrag.get('absagen', []) + weg
+        eintrag['hoechststand'] = max(hoechst or 0, len((alt or {}).get('kalender', [])), len(d['kalender']))
         if fmt.schreiben(pfad, d):
             ergebnis[jahr] = 'geschrieben'
-            geaendert = True
-            eintraege[jahr] = {
-                'saison': jahr,
-                'datei': pfad.name,
-                'erzeugt': jetzt,
-                'rennen': len(d['kalender']),
-                'ergebnisse': sum(1 for r in d['rennen'].values() if r['ergebnis']),
-            }
+            geschrieben = True
+            eintrag.update(erzeugt=jetzt, rennen=len(d['kalender']),
+                           ergebnisse=sum(1 for r in d['rennen'].values() if r['ergebnis']))
         else:
             ergebnis[jahr] = 'unveraendert'
-    if geaendert:
-        fmt.schreiben(ziel / 'stand.json', {
-            'format': fmt.FORMAT,
-            'erzeugt': jetzt,
-            'datenstand': datenstand,
-            'saisons': [eintraege[j] for j in sorted(eintraege)],
-            'meldungen': meldungen,
-            'lizenz': dict(fmt.LIZENZ),
-        })
+        eintraege[jahr] = eintrag
+    saisons_neu = [eintraege[j] for j in sorted(eintraege)]
+    if not geschrieben and saisons_neu == stand_alt.get('saisons'):
+        return ergebnis
+    stand = dict(stand_alt)
+    stand.update({
+        'format': fmt.FORMAT,
+        'erzeugt': jetzt if geschrieben or 'erzeugt' not in stand_alt else stand_alt['erzeugt'],
+        'datenstand': datenstand if geschrieben or 'datenstand' not in stand_alt else stand_alt['datenstand'],
+        'saisons': saisons_neu,
+        'meldungen': _stand_meldungen(list(dict.fromkeys(meldungen)), eintraege),
+        'lizenz': dict(fmt.LIZENZ),
+    })
+    fmt.schreiben(ziel / 'stand.json', stand)
     return ergebnis
 
 

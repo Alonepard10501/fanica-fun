@@ -8,14 +8,16 @@
    "datei": "2026.json",
    "erzeugt": "2026-12-10T11:14:24Z",
    "rennen": 23,
-   "ergebnisse": 23
+   "ergebnisse": 23,
+   "hoechststand": 23
   },
   {
    "saison": 2027,
    "datei": "2027.json",
    "erzeugt": "2026-12-10T11:14:24Z",
    "rennen": 24,
-   "ergebnisse": 0
+   "ergebnisse": 0,
+   "hoechststand": 24
   }
  ],
  "meldungen": [
