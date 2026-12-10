@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenquellen und Lizenzen — FaNiCa Fun</title>
+<style>
+  :root { --bg:#0d1117; --panel:#151b23; --line:#232c37; --txt:#e8edf3; --dim:#93a0ae;
+          --cyan:#22d3ee; --rot:#e10600; --gold:#f5c542; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { color:var(--txt); font-family:"Segoe UI",system-ui,sans-serif; line-height:1.6; min-height:100vh;
+    background:
+      radial-gradient(900px 520px at 88% 4%, rgba(34,211,238,.13), transparent 62%),
+      radial-gradient(900px 560px at 4% 40%, rgba(225,6,0,.12), transparent 62%),
+      linear-gradient(180deg, #111827 0%, #131b2b 45%, #0e141d 100%); }
+  a { color:var(--cyan); text-decoration:none; overflow-wrap:anywhere; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:780px; margin:0 auto; padding:0 22px; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:18px 0; }
+  .marke { font-size:22px; font-weight:800; font-style:italic; color:#fff; }
+  .marke .r { color:var(--rot); }
+  .sprachen button { background:none; border:1px solid var(--line); color:var(--dim); padding:5px 12px;
+    border-radius:14px; cursor:pointer; font-weight:700; font-size:12px; margin-left:6px; }
+  .sprachen button.an { border-color:var(--cyan); color:var(--cyan); }
+  .flagge { height:5px; background:repeating-linear-gradient(90deg,#fff 0 14px,#0d1117 14px 28px); opacity:.25; }
+  main { padding:34px 0 20px; }
+  h1 { font-size:clamp(26px,4.5vw,36px); font-weight:800; margin-bottom:6px; }
+  .stand { color:var(--dim); font-size:14px; margin-bottom:28px; }
+  .karte { background:linear-gradient(180deg,#18202b,#12181f); border:1px solid var(--line);
+    border-top-color:rgba(255,255,255,.09); border-radius:14px; padding:20px 22px; margin-bottom:18px;
+    box-shadow:0 14px 34px rgba(0,0,0,.35); }
+  h2 { font-size:17px; font-weight:800; color:var(--cyan); margin-bottom:10px; }
+  p + p, p + ul, ul + p { margin-top:10px; }
+  ul { padding-left:20px; }
+  li + li { margin-top:6px; }
+  b { color:#fff; }
+  .hinweis { border-color:rgba(225,6,0,.45); }
+  .hinweis h2 { color:var(--rot); }
+  footer { padding:24px 0 46px; color:var(--dim); font-size:13px; text-align:center; }
+  [hidden] { display:none !important; }
+  @media (max-width:640px){
+    .wrap { padding:0 16px; }
+    main { padding:24px 0 12px; }
+    .karte { padding:16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="marke" href="https://alonepard10501.github.io/fanica-fun/"><span class="r">FaNiCa</span> Fun</a>
+    <div class="sprachen">
+      <button id="bde" class="an" onclick="sprache('de')">DE</button>
+      <button id="ben" onclick="sprache('en')">EN</button>
+    </div>
+  </header>
+</div>
+<div class="flagge"></div>
+
+<main class="wrap">
+<div data-sprache="de">
+  <h1>Datenquellen und Lizenzen</h1>
+  <p class="stand">Stand: 10.12.2026</p>
+
+  <div class="karte">
+    <h2>Woher die Daten kommen</h2>
+    <p>Rennkalender, endgültige Ergebnisse, Qualifying, Startaufstellung und WM-Stand stammen aus dem offenen Datensatz <b>F1DB</b>.</p>
+    <p>Vorläufige Werte trägt nur der Organisator einer Tipprunde in der App ein. Sobald der Datensatz die endgültigen Werte enthält, ersetzen diese die vorläufigen.</p>
+  </div>
+
+  <div class="karte">
+    <h2>Lizenzhinweis</h2>
+    <ul>
+      <li><b>Urheber:</b> F1DB (Marcel Overdijk)</li>
+      <li><b>Daten:</b> <a href="https://github.com/f1db/f1db" rel="noopener">github.com/f1db/f1db</a></li>
+      <li><b>Lizenz:</b> CC BY 4.0 – Creative Commons Namensnennung 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">creativecommons.org/licenses/by/4.0/</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">deutsche Zusammenfassung</a>)</li>
+      <li><b>Verändert:</b> Die Daten wurden verändert. FaNiCa Fun verwendet nur einen Auszug (Rennkalender, Ergebnisse, Qualifying, Startaufstellung und WM-Stand) und schreibt Fahrer-, Team- und Ortsnamen sowie Zeiten in die Schreibweise der App um.</li>
+      <li><b>Gewährleistung:</b> Die Daten werden ohne Gewähr bereitgestellt, so wie sie sind, ohne Gewährleistung und ohne Haftung (Abschnitt 5 der Lizenz).</li>
+      <li><b>Keine Billigung:</b> Der Urheber der Daten steht in keiner Verbindung zu FaNiCa Fun und billigt diese Nutzung nicht.</li>
+    </ul>
+  </div>
+
+  <div class="karte">
+    <h2>Offene Dateien</h2>
+    <p>Die aufbereiteten Daten liegen offen und unter derselben Lizenz vor:</p>
+    <ul>
+      <li><a href="https://alonepard10501.github.io/fanica-fun/spiegel/v1/2026.json">Saison 2026 (2026.json)</a></li>
+      <li><a href="https://alonepard10501.github.io/fanica-fun/spiegel/v1/2027.json">Saison 2027 (2027.json)</a></li>
+      <li><a href="https://alonepard10501.github.io/fanica-fun/spiegel/v1/stand.json">Stand der Aktualisierung (stand.json)</a></li>
+    </ul>
+  </div>
+
+  <div class="karte hinweis">
+    <h2>Hinweis</h2>
+    <p><b>Inoffizielle Fan-App</b> – keine Verbindung zur Formula One Group.</p>
+  </div>
+</div>
+
+<div data-sprache="en" hidden>
+  <h1>Data sources and licences</h1>
+  <p class="stand">Last updated: 10 December 2026</p>
+
+  <div class="karte">
+    <h2>Where the data comes from</h2>
+    <p>Race calendar, final results, qualifying, starting grid and championship standings come from the open dataset <b>F1DB</b>.</p>
+    <p>Provisional values are entered in the app only by the organiser of a prediction league. As soon as the dataset contains the final values, they replace the provisional ones.</p>
+  </div>
+
+  <div class="karte">
+    <h2>Licence notice</h2>
+    <ul>
+      <li><b>Creator:</b> F1DB (Marcel Overdijk)</li>
+      <li><b>Data:</b> <a href="https://github.com/f1db/f1db" rel="noopener">github.com/f1db/f1db</a></li>
+      <li><b>Licence:</b> CC BY 4.0 – Creative Commons Attribution 4.0 International (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">creativecommons.org/licenses/by/4.0/</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="noopener">summary</a>)</li>
+      <li><b>Modified:</b> The data has been modified. FaNiCa Fun uses an extract only (race calendar, results, qualifying, starting grid and championship standings) and rewrites driver, team and place names as well as times in the spelling used in the app.</li>
+      <li><b>Warranty:</b> The data is provided as is, without warranties of any kind and without liability (Section 5 of the licence).</li>
+      <li><b>No endorsement:</b> The creator of the data is not affiliated with FaNiCa Fun and does not endorse this use.</li>
+    </ul>
+  </div>
+
+  <div class="karte">
+    <h2>Open files</h2>
+    <p>The processed data is openly available under the same licence:</p>
+    <ul>
+      <li><a href="https://alonepard10501.github.io/fanica-fun/spiegel/v1/2026.json">Season 2026 (2026.json)</a></li>
+      <li><a href="https://alonepard10501.github.io/fanica-fun/spiegel/v1/2027.json">Season 2027 (2027.json)</a></li>
+      <li><a href="https://alonepard10501.github.io/fanica-fun/spiegel/v1/stand.json">Update status (stand.json)</a></li>
+    </ul>
+  </div>
+
+  <div class="karte hinweis">
+    <h2>Notice</h2>
+    <p><b>Unofficial fan app</b> – not associated with the Formula One Group.</p>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://alonepard10501.github.io/fanica-fun/">FanicaFun.de</a> ·
+    <a href="https://alonepard10501.github.io/fanica-fun/datenschutz.html"><span data-sprache="de">Datenschutz</span><span data-sprache="en" hidden>Privacy</span></a>
+  </div>
+</footer>
+
+<script>
+function sprache(s) {
+  try { localStorage.setItem("fanica_sprache", s); } catch(e) {}
+  document.documentElement.lang = s;
+  document.getElementById("bde").classList.toggle("an", s === "de");
+  document.getElementById("ben").classList.toggle("an", s === "en");
+  document.querySelectorAll("[data-sprache]").forEach(el => { el.hidden = el.getAttribute("data-sprache") !== s; });
+}
+let spr = "de"; try { spr = localStorage.getItem("fanica_sprache") || "de"; } catch(e) {}
+if (new URLSearchParams(location.search).get("lang") === "en") spr = "en";
+sprache(spr === "en" ? "en" : "de");
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+"""Quellenseite: Pflichtangaben nach CC BY 4.0 Abschnitt 3(a) in Deutsch und Englisch, gültige Links, „F1DB“ nur dort."""
+
+import html.parser
+import json
+import pathlib
+import re
+import unittest
+
+REPO = pathlib.Path(__file__).resolve().parents[2]
+SEITE = REPO / 'quellen.html'
+BASIS = 'https://alonepard10501.github.io/fanica-fun/'
+EXTERN = {'https://github.com/f1db/f1db', 'https://creativecommons.org/licenses/by/4.0/',
+          'https://creativecommons.org/licenses/by/4.0/deed.de', 'https://creativecommons.org/licenses/by/4.0/deed.en'}
+
+
+class _Leser(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links, self.bloecke, self._sprache, self.texte = [], {}, [], {}
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'a' and a.get('href'):
+            self.links.append(a['href'])
+        if a.get('data-sprache'):
+            self._sprache.append((tag, a['data-sprache']))
+            self.texte.setdefault(a['data-sprache'], '')
+        elif self._sprache and tag == self._sprache[-1][0]:
+            self._sprache.append((tag, None))
+
+    def handle_endtag(self, tag):
+        if self._sprache and tag == self._sprache[-1][0]:
+            self._sprache.pop()
+
+    def handle_data(self, data):
+        for _, s in self._sprache:
+            if s:
+                self.texte[s] += data
+
+
+def _lesen(pfad):
+    p = _Leser()
+    p.feed(pfad.read_text(encoding='utf-8'))
+    return p
+
+
+def _flach(text):
+    return re.sub(r'\s+', ' ', text)
+
+
+class Quellenseite(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.seite = _lesen(SEITE)
+        cls.de = _flach(cls.seite.texte.get('de', ''))
+        cls.en = _flach(cls.seite.texte.get('en', ''))
+
+    def test_deutsch_und_englisch_mit_umschalter(self):
+        self.assertGreater(len(self.de), 400)
+        self.assertGreater(len(self.en), 400)
+        roh = SEITE.read_text(encoding='utf-8')
+        self.assertIn("sprache('de')", roh)
+        self.assertIn("sprache('en')", roh)
+        self.assertIn('fanica_sprache', roh)
+
+    def test_pflichtangaben_deutsch(self):
+        for teil in ('F1DB', 'Marcel Overdijk', 'CC BY 4.0', 'Creative Commons Namensnennung 4.0 International',
+                     'verändert', 'Schreibweise der App', 'ohne Gewähr', 'Abschnitt 5', 'billigt',
+                     'Inoffizielle Fan-App', 'keine Verbindung zur Formula One Group', 'Organisator'):
+            self.assertIn(teil, self.de, teil)
+
+    def test_pflichtangaben_englisch(self):
+        for teil in ('F1DB', 'Marcel Overdijk', 'CC BY 4.0', 'Creative Commons Attribution 4.0 International',
+                     'modified', 'spelling used in the app', 'as is', 'Section 5', 'endorse',
+                     'Unofficial fan app', 'not associated with the Formula One Group', 'organiser'):
+            self.assertIn(teil, self.en, teil)
+
+    def test_pflichtlinks(self):
+        for link in ('https://github.com/f1db/f1db', 'https://creativecommons.org/licenses/by/4.0/'):
+            self.assertIn(link, self.seite.links)
+        for datei in ('2026.json', '2027.json', 'stand.json'):
+            self.assertIn(BASIS + 'spiegel/v1/' + datei, self.seite.links)
+
+    def test_links_gueltig(self):
+        for link in self.seite.links:
+            if link.startswith(BASIS):
+                ziel = link[len(BASIS):].split('#')[0] or 'index.html'
+                self.assertTrue((REPO / ziel).is_file(), link)
+            elif link.startswith('#'):
+                continue
+            else:
+                self.assertIn(link, EXTERN, link)
+
+    def test_kein_wikipedia_kein_grand_prix(self):
+        roh = SEITE.read_text(encoding='utf-8').lower()
+        self.assertNotIn('wikipedia', roh)
+        self.assertNotIn('wikimedia', roh)
+        self.assertNotIn('grand prix', roh)
+
+    def test_startseite_verlinkt_die_quellenseite_im_fuss(self):
+        roh = (REPO / 'index.html').read_text(encoding='utf-8')
+        fuss = roh[roh.index('<footer>'):roh.index('</footer>')]
+        self.assertEqual(roh.count('quellen.html'), 1)
+        self.assertIn(f'href="{BASIS}quellen.html"', fuss)
+
+    def test_f1db_nur_auf_der_quellenseite(self):
+        for p in REPO.rglob('*'):
+            rel = p.relative_to(REPO)
+            if not p.is_file() or rel.parts[0].startswith(('_', '.')) or p == SEITE:
+                continue
+            if p.suffix.lower() not in ('.html', '.md', '.json', '.txt', '.js'):
+                continue
+            text = p.read_text(encoding='utf-8', errors='replace')
+            if rel.parts[:2] == ('spiegel', 'v1'):
+                d = json.loads(text)
+                d.pop('lizenz', None)
+                text = json.dumps(d, ensure_ascii=False)
+            self.assertNotIn('f1db', text.lower(), str(rel))
+
+
+if __name__ == '__main__':
+    unittest.main()
