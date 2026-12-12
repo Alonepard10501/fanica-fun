@@ -46,3 +46,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
+
+      - name: Dienst beliefern
+        if: github.ref_name == github.event.repository.default_branch
+        timeout-minutes: 4
+        env:
+          DIENST_SCHLUESSEL: ${{ secrets.SPIEGEL_SCHLUESSEL_BETRIEB }}
+          DIENST_ADRESSE: https://fanica-dienst.fanica-dienst.workers.dev
+        run: |
+          if [ -z "$DIENST_SCHLUESSEL" ]; then echo "SPIEGEL_SCHLUESSEL_BETRIEB fehlt, Dienst wird nicht beliefert"; exit 0; fi
+          git fetch --quiet --depth 1 origin "$GITHUB_REF_NAME"
+          if ! git diff --quiet FETCH_HEAD -- spiegel/v1; then echo "spiegel/v1 weicht vom veroeffentlichten Stand ab, Dienst wird nicht beliefert"; exit 0; fi
+          fehler=0
+          for datei in spiegel/v1/[0-9][0-9][0-9][0-9].json; do
+            jahr=$(basename "$datei" .json)
+            sha=$(sha256sum "$datei" | cut -d' ' -f1)
+            status=$(curl -sS --max-time 30 --retry 2 --retry-max-time 90 -X PUT \
+              -H "Authorization: Bearer $DIENST_SCHLUESSEL" \
+              -H "Content-Type: application/json" \
+              -H "X-Inhalt-Sha256: $sha" \
+              --data-binary "@$datei" \
+              -o "$RUNNER_TEMP/antwort.txt" -w '%{http_code}' \
+              "$DIENST_ADRESSE/intern/spiegel/$jahr" || true)
+            echo "$jahr: $status $(head -c 400 "$RUNNER_TEMP/antwort.txt" 2>/dev/null)"
+            if [ "$status" != "200" ]; then fehler=1; fi
+          done
+          exit $fehler
