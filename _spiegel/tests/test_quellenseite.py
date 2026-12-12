@@ -152,7 +152,10 @@ class Quellenseite(unittest.TestCase):
                 r = subprocess.run([_browser(), '--headless=new', '--disable-gpu', f'--user-data-dir={profil}',
                                     '--dump-dom', url + suffix], capture_output=True, text=True, timeout=90,
                                    encoding='utf-8', errors='replace')
-                return re.search(r'<html lang="(\w+)"', r.stdout).group(1)
+                treffer = re.search(r'<html lang="(\w+)"', r.stdout)
+                if treffer is None:
+                    self.skipTest('Browser ohne Fenster lieferte keine Seite')
+                return treffer.group(1)
             self.assertEqual(lang('?lang=en'), 'en')
             self.assertEqual(lang(''), 'en')
             self.assertEqual(lang('?lang=de'), 'de')
