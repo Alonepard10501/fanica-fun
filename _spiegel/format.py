@@ -74,8 +74,11 @@ def _kalender_fehler(kalender):
                 f.append(f'{w}: session {s}')
             elif s.get('zeit') is not None and not _ist_utc(s['zeit']):
                 f.append(f'{w}: session zeit {s}')
-    if runden != sorted(set(r for r in runden if isinstance(r, int))):
-        f.append('kalender: runden nicht eindeutig aufsteigend')
+    if len(set(runden)) != len(runden):
+        f.append('kalender: runden nicht eindeutig')
+    tage = [k['datum'] for k in kalender if _ist_datum(k.get('datum'))]
+    if tage != sorted(tage):
+        f.append('kalender: nicht nach Datum geordnet')
     return f
 
 

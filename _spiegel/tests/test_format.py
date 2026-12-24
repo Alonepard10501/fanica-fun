@@ -46,6 +46,17 @@ class Format(unittest.TestCase):
         d['kalender'][0]['stadt'] = ''
         self.assertGreaterEqual(len(fmt.schema_fehler(d)), 3)
 
+    def test_kalender_folgt_dem_datum_nicht_der_nummer(self):
+        d = copy.deepcopy(self.d26)
+        neu = dict(d['kalender'][11], runde=24, stadt='Istanbul', datum='2026-08-09')
+        d['kalender'].insert(11, neu)
+        self.assertEqual(fmt.schema_fehler(d), [])
+        d['kalender'].append(d['kalender'].pop(11))
+        self.assertEqual(fmt.schema_fehler(d), ['kalender: nicht nach Datum geordnet'])
+        neu['runde'] = 12
+        d['kalender'].insert(11, d['kalender'].pop())
+        self.assertEqual(fmt.schema_fehler(d), ['kalender: runden nicht eindeutig'])
+
     def test_quelle_nur_datensatz_oder_nachtrag(self):
         self.assertEqual(fmt.QUELLEN, ('datensatz', 'nachtrag'))
         for quelle in ('datensatz', 'nachtrag'):
