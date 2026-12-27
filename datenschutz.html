@@ -1,46 +1,387 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutzerklärung — FaNiCa Fun</title>
-<style>body{font-family:sans-serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.55;color:#222}h1,h2{color:#b3132d}</style></head>
+<style>
+:root{color-scheme:dark light;--grund:#0b1220;--flaeche:#131d30;--rand:#2b3a55;--text:#e6ecf5;--leise:#a9b6ca;--akzent:#ff8296;--link:#7fc8ff}
+@media (prefers-color-scheme: light){:root{--grund:#fff;--flaeche:#f6f7f9;--rand:#d5dae2;--text:#222;--leise:#555;--akzent:#b3132d;--link:#0a5ea8}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:0 auto;padding:1.5em 1em 3em;line-height:1.6;background:var(--grund);color:var(--text);overflow-wrap:break-word}
+h1{font-size:1.6em;line-height:1.25}h1,h2{color:var(--akzent)}h2{font-size:1.25em;margin-top:1.8em}h3{font-size:1.05em;margin:1.3em 0 .3em}
+a{color:var(--link)}li{margin:.35em 0}.leise{color:var(--leise)}
+table{border-collapse:collapse;width:100%;font-size:.95em}th,td{border:1px solid var(--rand);padding:.5em .6em;text-align:left;vertical-align:top}th{background:var(--flaeche)}
+.schritt{border-left:4px solid var(--akzent);padding:.3em 1em;background:var(--flaeche);margin:1em 0}
+hr{border:0;border-top:1px solid var(--rand);margin:3em 0}
+@media (max-width:520px){table,tbody,tr,td{display:block}tr:first-child{display:none}tr{border:1px solid var(--rand);margin:.7em 0;padding:.2em 0}td{border:0;padding:.3em .7em}td:first-child{font-weight:bold}}
+</style></head>
 <body>
+<p>Deutsch · <a href="#en">English</a></p>
+
 <h1>Datenschutzerklärung — FaNiCa Fun</h1>
-<p>Stand: 20.10.2026</p>
+<p>Stand: 26.12.2026 · gilt für FaNiCa Fun ab Fassung 1.211. Was in älteren Fassungen anders ist, steht jeweils dabei.</p>
 
 <h2>1. Verantwortlicher</h2>
-<p>Falk Carstensen · Anschrift: siehe <a href="https://alonepard10501.github.io/fanica/impressum.html">Impressum</a> · Kontakt: über das <a href="https://alonepard10501.github.io/fanica-fun/#kontakt">Kontaktformular</a> auf der FaNiCa-Fun-Webseite</p>
+<p>Falk Carstensen. Anschrift und E-Mail-Adresse stehen im <a href="https://alonepard10501.github.io/fanica/impressum.html">Impressum</a>. Du kannst auch über das <a href="https://alonepard10501.github.io/fanica-fun/#kontakt">Kontaktformular</a> schreiben.</p>
 
-<h2>2. Kurzüberblick</h2>
-<p>FaNiCa Fun ist ein privates F1-Tipp-Spiel für Freundesrunden — ohne Werbung, ohne Analyse-/Tracking-Dienste, ohne Werbe-ID und ohne eigenes Server-Backend. Alle Spieldaten liegen auf den Geräten der Teilnehmer.</p>
-
-<h2>3. Welche Daten verarbeitet werden</h2>
+<h2>2. Kurz gesagt</h2>
 <ul>
-<li><b>E-Mail-Adresse, Name und Spielername</b>: Jedes Profil wird mit E-Mail-Adresse, Namen, Spielernamen und Passwort angelegt und lokal auf dem Gerät gespeichert. Für den Bestätigungscode (Registrierung, erneute Anforderung, Zurücksetzen des Passworts) wird die E-Mail-Adresse an unseren E-Mail-Versanddienst auf Basis von Google Apps Script (Google) übermittelt, der die E-Mail verschickt. Die E-Mail-Adresse des Organisators ist zugleich die Kennung seiner Runden: Aus ihr werden die Kanalnamen auf dem Nachrichten-Relay abgeleitet, sie wird mit jedem Beitrittscode verschlüsselt im Relay hinterlegt (lesbar für jeden, der den Code kennt) und steht im Klartext in Einladungs-E-Mails und Einladungslinks.</li>
-<li><b>Passwort</b>: wird ausschließlich als Prüfsumme (Hash) lokal gespeichert — nie im Klartext und von der App nie übertragen. Die Prüfsumme gehört zu den App-Daten, die Android bzw. iOS in die Gerätesicherung deines Google- bzw. Apple-Kontos aufnimmt, sofern du diese eingeschaltet hast.</li>
-<li><b>Spieldaten</b> (Spieler- und Spitznamen, Gruppenname, Tipps, Punkte, Saisonstatistiken, Chat- und private Nachrichten, Spielerfarben, Online-Zeiten, App-Fassung, Beitrittscodes, Gruppenregeln, Premium-Freischaltungen): werden lokal gespeichert und zum Abgleich zwischen den Geräten der Runde über die Relay-Dienste <a href="https://ntfy.sh">ntfy.sh</a> und ntfy.envs.net (Ausweich-Server; Übertragung per HTTPS) übertragen. Der Kanal ist rundenspezifisch aus Organisator-E-Mail und Gruppenkennung abgeleitet. Auf dem Relay liegen die Inhalte nicht Ende-zu-Ende-verschlüsselt; private Nachrichten sind nur verschleiert und für Mitglieder der Gruppe lesbar. Zusätzlich veröffentlicht die App des Organisators die Namen seiner suchbaren Gruppen in einem aus seiner E-Mail-Adresse abgeleiteten Verzeichniskanal, damit Mitspieler die Gruppe über diese Adresse finden.</li>
-<li><b>E-Mail-Einladungen</b>: Lädst du einen Mitspieler per E-Mail ein, wird dessen Adresse einmalig für den Versand der Einladung an denselben Maildienst übermittelt und nicht gespeichert. Die Einladung enthält deinen Spielernamen, den Gruppennamen, den Beitrittscode und die E-Mail-Adresse des Organisators.</li>
-<li><b>Rückmeldung und Diagnose</b>: Eine Rückmeldung aus dem Profil geht mit Spielername, Rundenkennung und App-Fassung per E-Mail über unseren Maildienst (Google Apps Script) und zusätzlich mit Spielername, Gruppenname und App-Fassung über das Nachrichten-Relay ntfy.sh bzw. ntfy.envs.net (HTTPS) an den Verantwortlichen; eine Antwort auf die Update-Nachricht geht nur über das Relay. Tippst du in der Diagnose auf „Stand an Falk senden“, gehen Spielername, Gruppenname, Zahl der Mitglieder, die Spielernamen der Mitspieler mit ihrer App-Fassung, die eigene App-Fassung, Verbindungs- und Benachrichtigungsstand, Stand des Ergebnisabrufs, Prüfcodes der letzten Rennen und bis zu acht Einträge des lokalen Fehlerprotokolls nur über das Nachrichten-Relay an den Verantwortlichen. Gesendet wird nur auf Knopfdruck; ist ein Bericht nicht bestätigt angekommen, sendet die App ihn bis zu sieben Tage lang automatisch erneut.</li>
-<li><b>Rennergebnisse und Rennkalender</b> werden von der öffentlichen Datenquelle api.jolpi.ca abgerufen, die offizielle Startaufstellung sowie Zeitnahme-Daten (Qualifying- und Rennergebnis, Zielflagge) von api.openf1.org; dabei wird — wie bei jedem Internetabruf — die IP-Adresse technisch übermittelt.</li>
-<li><b>Update-Suche</b>: Tippst du im Profil auf „Nach Update suchen“, ruft die App die Seite von FaNiCa Fun bei Google Play bzw. im App Store ab, um die neueste Fassung zu erkennen; dabei wird technisch die IP-Adresse übermittelt.</li>
+<li>FaNiCa Fun ist ein privates Tipp-Spiel für Freundesrunden: ohne Werbung, ohne Tracking, ohne Analyse-Dienste, ohne Werbe-ID.</li>
+<li>Deine Daten liegen auf deinem Handy. Damit deine Gruppe auf allen Handys gleich ist und du auf einem neuen Handy weiterspielen kannst, gibt es zusätzlich einen eigenen Dienst im Internet. Er läuft bei Cloudflare, die Daten liegen in der EU.</li>
+<li>Tipps und Chat deiner Gruppe laufen über zwei öffentliche Weiterleitungen (ntfy.sh und ntfy.envs.net). Sobald deine Gruppe auf die neue Fassung umgezogen ist, sind sie dabei verschlüsselt. Vorher sind sie es nicht.</li>
+<li>Weltrangliste und Freunde sind freiwillig und ab Werk aus. Erst wenn du sie einschaltest, sehen dich dort Spieler außerhalb deiner Gruppen. Leitest du eine Gruppe, steht dein Spielername neben ihr in der Gruppensuche, bis du sie herausnimmst.</li>
+<li>Dein Passwort verlässt dein Handy nie.</li>
+<li>Dein Konto löschst du jederzeit selbst in der App.</li>
 </ul>
 
-<h2>4. In-App-Käufe</h2>
-<p>Premium ist als Abo erhältlich (1,99&nbsp;€ je 4 Wochen bzw. 14,99&nbsp;€ je Jahr, automatische Verlängerung, jederzeit in der Abo-Verwaltung des Stores kündbar); daneben gibt es freiwillige Trinkgeld-Käufe. Die Zahlungsabwicklung übernimmt ausschließlich Google Play bzw. der Apple App Store — die App erhält keine Zahlungsdaten, nur die Kaufbestätigung.</p>
+<h2>3. Welche Daten verarbeitet werden</h2>
+<h3>Konto und Anmeldung</h3>
+<p>Für ein Konto brauchst du E-Mail-Adresse, Namen, Spielernamen und Passwort. Auf dem Handy liegt vom Passwort nur ein Prüfwert, geschützt im Schlüsselspeicher des Geräts.</p>
+<p>Bei der Anmeldung schickt die App deine E-Mail-Adresse und einen Anmeldeschlüssel an unseren Dienst. Der Anmeldeschlüssel wird auf dem Handy aus deinem Passwort berechnet; das Passwort selbst wird nicht übertragen. Der Dienst speichert:</p>
+<ul>
+<li>deine E-Mail-Adresse nur als Prüfwert, dazu eine gekürzte Form (zum Beispiel „f***@w***.de“),</li>
+<li>einen Prüfwert des Anmeldeschlüssels,</li>
+<li>je angemeldetem Gerät die Art (zum Beispiel „Android“ oder „iPhone“), öffentliche Schlüssel und die Zeiten von Anmeldung und letzter Nutzung,</li>
+<li>deine Bestätigung, dass du mindestens 16 bist, deine Zustimmung zu den Nutzungsbedingungen und deine Einwilligungen,</li>
+<li>deine Spielernummer und das Jahr der letzten Saison, in der du getippt hast (ohne den Tipp).</li>
+</ul>
+<p>Deine Spielernummer sehen die Mitglieder deiner Gruppen.</p>
 
-<h2>5. Empfänger</h2>
-<p>Google (Apps-Script-Maildienst für Bestätigungscodes, Einladungen und Rückmeldungen), ntfy.sh und ntfy.envs.net (Nachrichten-Relay für Spieldaten, Gruppenverzeichnis, Beitrittscodes, Rückmeldung und Diagnose), api.jolpi.ca (öffentliche F1-Ergebnisdaten), api.openf1.org (Startaufstellung und Zeitnahme), GitHub (Einladungsseite auf alonepard10501.github.io; der Einladungslink enthält Beitrittscode und E-Mail-Adresse des Organisators) sowie Google Play bzw. Apple App Store (Kaufabwicklung und Update-Suche). Es findet kein Verkauf und keine werbliche Nutzung von Daten statt.</p>
+<h3>E-Mails</h3>
+<p>Eine E-Mail bekommst du nur, wenn sie nötig ist: bei „Passwort vergessen“, beim Löschen des Kontos ohne Passwort und als Hinweis, wenn für dein Konto ein Passwort festgelegt oder geändert wurde, also auch nach dem Anlegen eines Kontos und nach dem Umzug auf die neue Fassung. Beim Anlegen eines Kontos musst du nichts per E-Mail bestätigen. Verschickt wird sie über Google (Apps Script) mit dem Google-Konto des Verantwortlichen. Google erhält dafür deine E-Mail-Adresse und den Inhalt der E-Mail, also auch den Code oder Link darin.</p>
 
-<h2>6. Rechtsgrundlage</h2>
-<p>Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der App-Funktionen) sowie Art. 6 Abs. 1 lit. a DSGVO (Chat-Teilnahme).</p>
+<h3>Deine Gruppen</h3>
+<p>Beim Dienst stehen zu jeder umgezogenen Gruppe der Gruppenname, die Spitznamen der Mitglieder, wer Organisator ist, die Saison und die Regeln zu Tippzahl und Tippschluss. Die E-Mail-Adresse des Organisators wird dabei nur als Prüfwert gespeichert.</p>
+<p>Suchst du eine Gruppe, schickt die App deinen Suchtext und die gewählte Sprache oder das gewählte Land an den Dienst. Gespeichert wird das nicht. Neue Gruppen sind auffindbar; der Organisator kann seine Gruppe jederzeit aus der Suche nehmen. Alle angemeldeten Nutzer sehen dann Gruppenname, Spielername des Organisators, belegte und freie Plätze, Saison, Tippzahl und Tippschluss, dazu Sprache und Land, wenn der Organisator sie freiwillig angibt. E-Mail-Adressen, Punkte und Namen der übrigen Mitglieder stehen dort nicht. Möchtest du beitreten, sieht der Organisator deinen Spielernamen und die gekürzte Form deiner E-Mail-Adresse.</p>
+<p>Daneben legt die App des Organisators die Namen seiner auffindbaren Gruppen in einem Verzeichnis bei ntfy.sh bzw. ntfy.envs.net ab. Seine E-Mail-Adresse steht dort nicht, die Adresse des Verzeichnisses ist aber daraus berechnet.</p>
 
-<h2>7. Speicherdauer &amp; Löschung</h2>
-<p>Chat-Nachrichten verfallen in der App nach 14 Tagen; angeheftete Nachrichten bleiben, bis sie gelöst werden. Relay-Nachrichten werden bei ntfy.sh und ntfy.envs.net nach kurzer Zeit (ca. 12 Stunden) automatisch gelöscht; unbestätigte Beitritte und Berichte sendet die App jedoch eine Zeit lang erneut. „Abmelden“ löscht keine Daten. „Konto auf diesem Gerät löschen“ entfernt Profil, Passwort-Prüfsumme, Erfolge und Fehlerprotokoll; die Spieldaten der Runden bleiben bis zur Deinstallation auf dem Gerät, die E-Mail-Adresse bleibt als Löschvermerk und in der Liste zuletzt benutzter Adressen auf dem Gerät. Ist die Gerätesicherung eingeschaltet, kann eine Kopie in deinem Google- bzw. Apple-Konto liegen und bei einer Neuinstallation (Android) bzw. einer Wiederherstellung des Geräts (iOS) zurückkehren. Löschwünsche zur Runde richten Sie an den Organisator oder den Verantwortlichen.</p>
+<h3>Tipps, Chat und Spielstände</h3>
+<p>Spieler- und Spitznamen, Tipps und Abgabezeiten, Punkte, Chat- und Direktnachrichten, angeheftete Hinweise, Farben und Symbole, Online-Zeiten, App-Fassung, Erfolge, Bewertungen von Rennen und Premium-Freischaltungen der Gruppe liegen auf den Handys der Mitglieder. Zum Abgleich schicken sich die Handys diese Daten über ntfy.sh und ntfy.envs.net.</p>
+<ul>
+<li><b>Nach dem Umzug deiner Gruppe</b> sind die Inhalte verschlüsselt. Den Schlüssel haben nur die Mitglieder der Gruppe; weder die Weiterleitungen noch unser Dienst können mitlesen.</li>
+<li>Direktnachrichten laufen über denselben Kanal. Die App zeigt sie nur dir und deinem Gegenüber.</li>
+<li><b>Vor dem Umzug</b> und in Gruppen, die noch mit Fassung 1.210 oder älter spielen, sind die Inhalte nicht verschlüsselt; Direktnachrichten sind dort nur verschleiert.</li>
+</ul>
+<p>Die Weiterleitungen sehen in jedem Fall deine IP-Adresse und wann etwas gesendet wurde.</p>
 
-<h2>8. Ihre Rechte</h2>
-<p>Sie haben nach DSGVO Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf erteilter Einwilligungen sowie Beschwerde bei einer Aufsichtsbehörde (z.&nbsp;B. ULD Schleswig-Holstein).</p>
+<h3>Profilsicherung</h3>
+<p>Damit du dich auf einem neuen Handy nur anmelden musst, sichert die App dein Profil beim Dienst: Profil, Statistik, Erfolge, Einstellungen sowie Tipps und Spielstände deiner Gruppen, dazu die Schlüssel zu deinen Gruppen. Chat und Direktnachrichten gehören nicht dazu. Die Sicherung gehört zum Konto und ist immer an.</p>
+<ul>
+<li>Die Schlüssel zu deinen Gruppen sind mit deinem Passwort verschlossen. Wir können sie nicht öffnen.</li>
+<li>Deine Profildaten sind ebenfalls verschlüsselt. Damit sie bei „Passwort vergessen“ nicht verloren gehen, verwahrt der Dienst einen Ersatzschlüssel. Technisch könnten wir diese Daten damit öffnen; das tun wir nicht.</li>
+</ul>
 
-<h2>9. Kein Glücksspiel, Jugendschutz</h2>
-<p>Getippt wird ausschließlich um Ruhm und Pokale — es gibt keinen Geldeinsatz und keine Geldgewinne. Die App richtet sich an Personen ab 18 Jahren.</p>
+<h3>Einwilligungen</h3>
+<p>Weltrangliste, Weltrangliste für deine Gruppe, Nachmeldung der Saison 2026 und „Profil findbar“ sind ab Werk aus. Schaltest du etwas davon ein, speichert der Dienst deine Einwilligung mit Zeitpunkt. Ohne Einwilligung überträgt die App dafür nichts. Jede lässt sich einzeln und jederzeit widerrufen unter <b>Profil › Konto › Datenschutz</b>. Die Listen ansehen kannst du auch, ohne selbst mitzumachen.</p>
 
-<h2>10. Berechtigungen der App</h2>
-<p>Internet/Netzwerkstatus (Sync und Ergebnisdaten), Benachrichtigungen (optional, in der App abschaltbar), Vibration und Start nach Geräteneustart (damit geplante Erinnerungen erhalten bleiben) sowie Abrechnung über den jeweiligen Store (Abo und Trinkgeld). Auf dem iPhone zusätzlich „Fotos – nur hinzufügen“, wenn du deinen Saison-Rückblick als Bild sicherst. Kein Standort, keine Kamera, kein Mikrofon, keine Kontakte.</p>
+<h3>Weltrangliste (freiwillig)</h3>
+<p>Die Punkte rechnet die App auf deinem Handy aus. Deine Tipps bekommt der Dienst nicht.</p>
+<ul>
+<li><b>Machst du mit,</b> schickt die App je Gruppe deinen Spielernamen, dein Symbol, deine Farbe, deine Punkte je Rennen, die Punkteregel der Gruppe und den Zeitpunkt der Rechnung an den Dienst. Alle angemeldeten Nutzer sehen Platz, Name, Symbol, Farbe und Punkte, dazu den Namen deiner Gruppe. Ist die Gruppe nicht in der Suche auffindbar, steht dort nur „Gruppe Nr.“ mit einer Zahl.</li>
+<li><b>Meldest du als Organisator deine Gruppe,</b> schickt die App die Punktsumme der Gruppe je Rennen und, wenn die Gruppe eine hat, ihre Farbe. Alle angemeldeten Nutzer sehen Platz, Punkte, Farbe und den Gruppennamen oder „Gruppe Nr.“. Namen der Mitglieder stehen dort nicht.</li>
+<li><b>Die Saison 2026</b> kommt nur dazu, wenn du auch der Nachmeldung zustimmst. Das geht längstens bis Ende Februar 2027. Im Januar 2028 löscht der Dienst die Saison 2026.</li>
+<li><b>Widerrufst du,</b> nimmt der Dienst sofort deinen Namen, dein Symbol und deine Farbe aus den Listen, im laufenden und im letzten Jahr. Platz und Punkte bleiben als „Anonym“ stehen, damit niemand aufrückt. Der Name der Gruppe bleibt an deinem Eintrag sichtbar, wenn sie auffindbar ist. Damit du nicht doppelt erscheinst, wenn du wieder mitmachst, merkt sich der Dienst zu diesem Eintrag einen nicht umkehrbaren Prüfwert deines Kontos; er löscht ihn mit deinem Konto, spätestens mit der Saison. Schaltet der Organisator die Weltrangliste seiner Gruppe aus, bleibt ihr Platz ebenso ohne Namen und Nummer stehen.</li>
+<li><b>Verlässt du die Gruppe</b> oder wirst du daraus entfernt, bleibt dein Eintrag mit deinem Namen stehen. Möchtest du das nicht, schalte die Weltrangliste aus.</li>
+<li><b>Löschst du dein Konto,</b> bleiben Platz und Punkte als „Gelöschter Spieler“ ohne deinen Namen stehen. Wird die Gruppe gelöscht, verschwindet nur ihr Name; dein Eintrag bleibt mit deinem Namen stehen, bis du die Weltrangliste widerrufst oder dein Konto löschst.</li>
+<li><b>Frühere Jahre:</b> Der Dienst führt nur das laufende und das letzte Kalenderjahr; ältere löscht er im Januar. Den Endstand einer abgeschlossenen Saison speichert die App auf dem Handy jedes Nutzers und in seiner verschlüsselten Profilsicherung. Namen, die zuletzt darin standen, bleiben auf diesen Handys lesbar, auch wenn du später widerrufst oder dein Konto löschst.</li>
+</ul>
+
+<h3>Freunde und findbares Profil (freiwillig)</h3>
+<p>Schaltest du „Profil findbar“ ein, legst du beim Dienst ein Profil an: Spitzname, eine Nummer zur Unterscheidung, Symbol, Farbe und ein öffentlicher Schlüssel. Andere angemeldete Nutzer können dich dann über den Anfang deines Spitznamens finden. Sie sehen diese Angaben und deine Punkte und Plätze in der Weltrangliste, falls du dort mitmachst. Deine E-Mail-Adresse und deine Gruppen sehen sie nicht.</p>
+<ul>
+<li>Suchst du jemanden, schickt die App deinen Suchtext an den Dienst. Er wird nicht gespeichert.</li>
+<li>Der Dienst speichert deine Freunde, offene Anfragen und wen du blockierst. Lehnst du eine Anfrage ab, merkt er sich die beiden Konten und den Zeitpunkt für 30 Tage. Der andere erfährt nichts von der Ablehnung und nichts von einer Sperre.</li>
+<li>Schlägst du einen Freund für deine Gruppe vor, sieht der Organisator dessen Profil. Nimmt er an, sieht dein Freund den Namen der Gruppe und des Organisators.</li>
+<li>Schaltest du „Profil findbar“ aus, löscht der Dienst Profil, Freunde, Anfragen und Vorschläge sofort. Sperren bleiben, bis du sie aufhebst oder dein Konto löschst, der Vermerk einer Ablehnung bis zu seinem Ablauf.</li>
+</ul>
+
+<h3>Melden und blockieren</h3>
+<p>Meldest du eine Nachricht, schickt die App ihren Text im Klartext an unseren Dienst, dazu Absender, Zeit, Grund und Gruppe. Meldest du einen Mitspieler, geht dasselbe ohne Nachricht an den Dienst. Der Organisator der Gruppe und wir können die Meldung lesen; eine Meldung gegen den Organisator bekommen nur wir. Wer gemeldet hat, wird nicht angezeigt. Meldest du eine Gruppe aus der Suche, einen Namen in der Weltrangliste oder ein Profil, bekommen nur wir die Meldung mit dem gemeldeten Eintrag und dem Grund. Namen, die mehrere Spieler melden, können ausgeblendet werden: zunächst höchstens 14 Tage, nach unserer Prüfung auch dauerhaft. Meldungen an uns prüfen wir innerhalb von 24 Stunden.</p>
+<p>Wen du in einer Gruppe blockierst, bleibt auf deinem Handy und in deiner Profilsicherung. Der Wortfilter für grobe Wörter arbeitet nur auf deinem Handy.</p>
+
+<h3>Renndaten und Wetter</h3>
+<p>Kalender, Fahrer, Ergebnisse, Startaufstellung und Wettervorhersage holt die App bei unserem Dienst (fanica-dienst.fanica-dienst.workers.dev), ohne Anmeldung und ohne Spieldaten. Das Wetter gilt für die Rennstrecke, nicht für deinen Standort. Fassungen bis 1.210 fragen Renndaten noch direkt bei api.jolpi.ca und api.openf1.org ab; dabei wird deine IP-Adresse übertragen.</p>
+
+<h3>Update-Suche und Links</h3>
+<p>Beim Öffnen der App und bei „Nach Update suchen“ fragt die App bei Google Play bzw. im App Store nach der neuesten Fassung. Abo-Verwaltung, Quellenangaben, diese Erklärung und auf dem iPhone die Lizenzbedingungen von Apple öffnen sich im Store oder im Browser. Unsere Nutzungsbedingungen stehen in der App. Dabei wird deine IP-Adresse übertragen. Einladungslinks aus älteren Fassungen führen auf eine Seite bei GitHub und enthalten einen Beitrittscode und die E-Mail-Adresse des Organisators; neue Einladungslinks erstellt die App nicht mehr.</p>
+
+<h3>Rückmeldung und Fehler</h3>
+<p>Eine Rückmeldung schreibst du mit deinem eigenen Mail-Programm. Die App selbst sendet dabei nichts. Das Fehlerprotokoll (die letzten 50 Einträge) bleibt auf dem Handy.</p>
+
+<h3>Mitteilungen und Widgets</h3>
+<p>Erinnerungen plant die App auf dem Handy, ohne Push-Dienst. Du kannst sie abschalten. Die Widgets für den Startbildschirm (nur Android) zeigen Daten, die schon auf dem Handy liegen.</p>
+
+<h3>Sicherungsdateien und Dateien, die du teilst</h3>
+<p>Eine Sicherungsdatei, die du selbst anlegst, ist mit deinem Sicherungspasswort verschlüsselt. Chat und Direktnachrichten stehen in keiner Sicherung der App. Bilder, Berichte, Kalender und den Export deiner Daten gibst nur du weiter; der Export ist nicht verschlüsselt. Auf dem iPhone kann die App den Saison-Rückblick mit deiner Erlaubnis in deinen Fotos ablegen.</p>
+<p>Hast du die Gerätesicherung von Google oder Apple eingeschaltet, kann sie Daten der App enthalten, auch den Chat auf deinem Handy. Passwort-Prüfwert und Gruppenschlüssel liegen im Schlüsselspeicher und sind davon ausgenommen.</p>
+
+<h3>Archivdaten einer privaten Tipprunde</h3>
+<p>In der App sind Vornamen, Tipps und Wertungen früherer Saisons einer privaten Tipprunde enthalten. Alle Betroffenen haben zugestimmt.</p>
+
+<h2>4. Käufe</h2>
+<p>Premium ist zurzeit für alle kostenlos, es wird nichts verkauft. Ein bestehendes Abo läuft im Store weiter, bis du es dort in der Abo-Verwaltung kündigst. Bezahlt wird es nur über Google Play oder den App Store. Die App erhält keine Zahlungsdaten, nur die Kaufbestätigung.</p>
+
+<h2>5. Zwecke und Rechtsgrundlagen</h2>
+<ul>
+<li><b>Konto, Anmeldung, E-Mails, Gruppen, Tipps, Chat, Profilsicherung, Käufe, Update-Suche:</b> damit du die App nutzen kannst (Art. 6 Abs. 1 lit. b DSGVO).</li>
+<li><b>Meldungen, Schutz vor Missbrauch, Verbindungsdaten wie die IP-Adresse, Renndaten und Wetter:</b> berechtigtes Interesse an einer sicheren und funktionierenden App (Art. 6 Abs. 1 lit. f DSGVO).</li>
+<li><b>Weltrangliste, Nachmeldung der Saison 2026, findbares Profil und Freunde, Archivdaten:</b> deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), jederzeit für die Zukunft widerrufbar.</li>
+<li><b>Rückmeldungen und Anfragen:</b> um dir zu antworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO).</li>
+</ul>
+<p>Ohne E-Mail-Adresse, Spielernamen und Passwort lässt sich kein Konto anlegen. Eine automatische Entscheidung über dich gibt es nicht.</p>
+
+<h2>6. Empfänger</h2>
+<table>
+<tr><th>Empfänger</th><th>Wofür</th></tr>
+<tr><td>Cloudflare, Inc., USA</td><td>betreibt die Technik unseres Dienstes in unserem Auftrag; die Datenbanken liegen in der EU</td></tr>
+<tr><td>ntfy LLC (ntfy.sh)</td><td>Weiterleitung von Tipps, Chat und Spielständen, Verzeichnis der Gruppen</td></tr>
+<tr><td>envs.net (ntfy.envs.net), Deutschland</td><td>Ausweich-Weiterleitung für dasselbe</td></tr>
+<tr><td>Google (Apps Script)</td><td>Versand der E-Mails; ein Vertrag zur Auftragsverarbeitung besteht dafür nicht</td></tr>
+<tr><td>Google Play, Apple App Store</td><td>Käufe, Abo-Verwaltung, Update-Suche</td></tr>
+<tr><td>GitHub, Inc., USA</td><td>diese Seite, die Quellenangaben und die Einladungsseite</td></tr>
+<tr><td>api.jolpi.ca, api.openf1.org</td><td>Renndaten, nur in Fassungen bis 1.210 (nur IP-Adresse)</td></tr>
+</table>
+<p>Einige Empfänger sitzen außerhalb der EU oder können Daten dort verarbeiten. Cloudflare stützt Übermittlungen in die USA nach eigener Angabe auf das EU-US Data Privacy Framework und auf Standardvertragsklauseln. Bei den übrigen Empfängern ist die Übermittlung nötig, damit du die App nutzen kannst (Art. 49 Abs. 1 lit. b DSGVO). Daten werden nicht verkauft und nicht für Werbung genutzt.</p>
+
+<h2>7. Wie lange Daten bleiben</h2>
+<table>
+<tr><th>Daten</th><th>Dauer</th></tr>
+<tr><td>Konto, Einwilligungen, Spielernummer und Profilsicherung beim Dienst</td><td>bis du dein Konto löschst; von allein löschen wir kein Konto</td></tr>
+<tr><td>Anmeldung eines Geräts</td><td>bis du dich abmeldest, sonst höchstens 400 Tage nach der letzten Nutzung</td></tr>
+<tr><td>Codes und Links aus E-Mails</td><td>höchstens 30 Minuten; der Link „Das war ich nicht“ 7 Tage</td></tr>
+<tr><td>Einträge in der Weltrangliste</td><td>beim Dienst das laufende und das letzte Kalenderjahr. Dein Name, dein Symbol und deine Farbe stehen dort, bis du widerrufst oder dein Konto löschst; Platz und Punkte bleiben ohne deinen Namen. Endstände früherer Jahre bleiben auf den Handys der Nutzer. Wird die Gruppe gelöscht, verschwindet nur ihr Name; dein Eintrag bleibt mit deinem Namen stehen, bis du die Weltrangliste widerrufst oder dein Konto löschst.</td></tr>
+<tr><td>Findbares Profil und Freunde</td><td>bis du „Profil findbar“ ausschaltest oder dein Konto löschst</td></tr>
+<tr><td>Freundschaftsanfragen, Vermerk einer Ablehnung</td><td>30 Tage</td></tr>
+<tr><td>Vorschläge und Einladungen für eine Gruppe</td><td>7 Tage</td></tr>
+<tr><td>Wen du unter Freunde blockierst</td><td>bis du die Sperre aufhebst oder eines der beiden Konten gelöscht wird</td></tr>
+<tr><td>Gruppe beim Dienst</td><td>solange ein Mitglied mit Konto dabei ist, danach noch 30 Tage</td></tr>
+<tr><td>Beitrittsanfragen, Hinweise zu neuen Geräten, Kennungen deiner Anfragen (damit nichts doppelt ankommt)</td><td>30 Tage</td></tr>
+<tr><td>Hinweise in der App zum Umzug deiner Gruppen und zur Sicherheit deines Kontos (Art, Gruppe, Zeit)</td><td>bis du dein Konto löschst</td></tr>
+<tr><td>Warten auf den Umzug einer Gruppe (Name und E-Mail-Adresse nur als Prüfwert)</td><td>bis zur Zuordnung, höchstens 730 Tage</td></tr>
+<tr><td>Prüfwerte zur Übernahme eines Kontos aus einer älteren Fassung</td><td>bis du dein Konto löschst</td></tr>
+<tr><td>Vermerk, dass eine Gruppe umgezogen ist (nur ein Prüfwert, berechnet auch aus der E-Mail-Adresse des Organisators)</td><td>ohne feste Frist, damit dieselbe Gruppe nicht zweimal umzieht</td></tr>
+<tr><td>Meldungen</td><td>90 Tage; ist ein Name deswegen ausgeblendet oder nach Prüfung wieder freigegeben, bleibt die Meldung ohne Text länger</td></tr>
+<tr><td>Name einer Gruppe oder eines Spielers, den wir nach einer Meldung gesperrt oder wieder freigegeben haben</td><td>ohne feste Frist, damit unsere Entscheidung weiter gilt; der Name eines findbaren Profils nur, bis du dein Konto löschst</td></tr>
+<tr><td>Schutz vor Missbrauch: Prüfwerte von IP-Adresse, Gerät und E-Mail-Adresse</td><td>meist 1 bis 24 Stunden, höchstens 30 Tage</td></tr>
+<tr><td>Protokoll wichtiger Vorgänge, nur mit Prüfwerten</td><td>13 Monate</td></tr>
+<tr><td>Sicherungskopien der Datenbank</td><td>3 Wochen; ältere entfernen wir beim nächsten Sichern, die neueste bleibt bis zur nächsten Sicherung</td></tr>
+<tr><td>Weiterleitungen</td><td>bei ntfy.sh laut Anbieter 12 Stunden, in dessen Sicherungen bis zu 14 Tage; für ntfy.envs.net ist uns keine Frist bekannt</td></tr>
+<tr><td>Verschickte E-Mails</td><td>können im Ordner „Gesendet“ des Google-Kontos liegen, bis wir sie dort löschen</td></tr>
+<tr><td>Chat in der App</td><td>14 Tage, angeheftete Nachrichten bis zum Lösen</td></tr>
+<tr><td>Übrige Daten auf dem Handy</td><td>bis du dein Konto löschst oder die App entfernst, siehe Abschnitt 8</td></tr>
+</table>
+
+<h2 id="konto-loeschen">8. Konto löschen</h2>
+<p><b>In der App:</b> Profil › Konto › „Konto endgültig löschen“, dann mit deinem Passwort oder einem Code per E-Mail bestätigen. Gelöscht werden</p>
+<ul>
+<li>beim Dienst: deine Anmeldung mit Prüfwerten und gekürzter Form deiner E-Mail-Adresse, Geräte, Hinweise zu Umzug und Kontosicherheit, Einwilligungen, Spielernummer, Profilsicherung, dein Name, dein Symbol und deine Farbe in der Weltrangliste (Platz und Punkte bleiben als „Gelöschter Spieler“ stehen), findbares Profil, Freunde, Anfragen und Sperren; dein Spitzname wird dort in deinen Gruppen durch „gelöschter Spieler“ ersetzt (wo er nach einer Meldung bleibt, steht unten),</li>
+<li>auf diesem Handy: E-Mail-Adresse, Name, Passwort-Prüfwert, Erfolge, Premium-Einträge, Fehlerprotokoll und deine Einträge in den Sicherungsdateien der App.</li>
+</ul>
+<p><b>Was bleibt:</b></p>
+<ul>
+<li>Auf den Handys deiner Mitspieler bleiben Spitzname, Tipps und Punkte, sonst stimmt die Wertung der Gruppe nicht mehr. Schreib dem Organisator oder uns, wenn du das nicht möchtest.</li>
+<li>Auf deinem Handy bleiben die Daten deiner Gruppen, bis du die App entfernst, und ein Prüfwert deiner E-Mail-Adresse, damit das Konto nicht aus alten Daten zurückkommt. Hast du Premium getestet, bleibt dafür ebenfalls ein Prüfwert.</li>
+<li>Freunde, Anfragen und Sperren entfernt der Dienst in der Nacht nach dem Löschen; zu sehen sind sie schon vorher nirgends mehr. Für 2 bis 3 Tage bleibt ein leerer Eintrag zum Aufräumen. In Sicherungskopien stehen deine Daten noch 3 Wochen; ältere Kopien entfernen wir beim nächsten Sichern. Das Protokoll wichtiger Vorgänge enthält nur Prüfwerte und bleibt 13 Monate.</li>
+<li>Einige Prüfwerte bleiben beim Dienst, ohne Verbindung zu einem Konto; deine E-Mail-Adresse lässt sich daraus nicht ablesen: in deinen Meldungen zu Gruppen, Namen und Profilen 90 Tage (bei einem ausgeblendeten oder wieder freigegebenen Namen länger), zum Schutz vor Missbrauch höchstens 30 Tage. Ist deine Gruppe umgezogen, bleibt der Vermerk darüber ohne feste Frist. In der Weltrangliste steht der Platz ohne Namen und ohne Kennung deines Kontos. In der Liste deiner Gruppe bleibt seine Platzkennung, bis die Gruppe gelöscht wird, weil die Handys deiner Mitspieler sie brauchen; stammt die Gruppe aus einer älteren Fassung der App, ist diese Kennung aus Gruppe und Spielername berechnet.</li>
+<li>Meldungen anderer über dich bleiben 90 Tage, bei einem ausgeblendeten oder wieder freigegebenen Namen ohne Text länger. In der Meldung steht der gemeldete Name. Haben wir deinen Spitznamen in einer Gruppe oder in der Weltrangliste nach einer Meldung gesperrt oder wieder freigegeben, bleibt er selbst lesbar und ohne feste Frist gespeichert. Deine Meldungen zu Nachrichten und Mitspielern entfernt der Dienst in der Nacht nach dem Löschen.</li>
+</ul>
+<p>Auf dem iPhone können Einträge im Schlüsselbund bleiben, auch wenn du die App entfernst. Eine Kopie in der Gerätesicherung von Google oder Apple löschst du dort.</p>
+<p><b>Ohne App:</b> Schreib uns per E-Mail. Wie das geht, steht auf der Seite <a href="https://alonepard10501.github.io/fanica-fun/konto-loeschen.html">Konto löschen</a>. Ein Abo endet dadurch nicht; kündige es vorher im Store.</p>
+
+<h2>9. Deine Rechte</h2>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung deiner Daten (Art. 15 bis 18 und 20 DSGVO). Du kannst einer Verarbeitung aus berechtigtem Interesse widersprechen (Art. 21) und Einwilligungen jederzeit widerrufen (Art. 7 Abs. 3). Schreib uns dafür an die E-Mail-Adresse aus dem Impressum, möglichst von der Adresse deines Kontos. Die Daten auf deinem Handy und die Auskunft unseres Dienstes zu deinem Konto holst du dir selbst mit <b>Profil › Konto › Meine Daten exportieren</b>. Beschweren kannst du dich bei einer Datenschutz-Aufsichtsbehörde, zum Beispiel beim ULD Schleswig-Holstein.</p>
+
+<h2>10. Mindestalter, kein Glücksspiel</h2>
+<p>FaNiCa Fun ist für Personen ab 16 Jahren. Getippt wird nur um Ruhm und Pokale, ohne Geldeinsatz und ohne Geldgewinne.</p>
+
+<h2>11. Berechtigungen</h2>
+<p>Internet und Netzwerkstatus, Mitteilungen (freiwillig), Vibration, Start nach einem Neustart des Geräts (damit Erinnerungen erhalten bleiben) und Käufe über den Store. Auf dem iPhone dazu „Fotos – nur hinzufügen“. Kein Standort, keine Kamera, kein Mikrofon, keine Kontakte.</p>
+
+<h2>12. Änderungen</h2>
+<p>Ändert sich etwas an der App, das deine Daten betrifft, passen wir diese Erklärung vorher an und ändern das Datum oben.</p>
+
+<hr>
+<div lang="en">
+
+<h1 id="en">Privacy Policy — FaNiCa Fun</h1>
+<p><a href="#">Deutsch</a> · English. This is a translation of the German version above.</p>
+<p>Last updated: 26 December 2026 · applies to FaNiCa Fun from version 1.211. Differences in older versions are pointed out where they matter.</p>
+
+<h2>1. Controller</h2>
+<p>Falk Carstensen. Postal address and e-mail address are in the <a href="https://alonepard10501.github.io/fanica/impressum.html">legal notice (Impressum)</a>. You can also use the <a href="https://alonepard10501.github.io/fanica-fun/#kontakt">contact form</a>.</p>
+
+<h2>2. In short</h2>
+<ul>
+<li>FaNiCa Fun is a private prediction game for groups of friends: no ads, no tracking, no analytics, no advertising ID.</li>
+<li>Your data are on your phone. To keep your group the same on all phones and to let you continue on a new phone, there is also our own online service. It runs at Cloudflare; the data are stored in the EU.</li>
+<li>Your group's predictions and chat travel through two public relays (ntfy.sh and ntfy.envs.net). Once your group has moved to the new version, they are encrypted on the way. Before that they are not.</li>
+<li>World ranking and friends are voluntary and off by default. Players outside your groups can see you there only after you switch them on. If you run a group, your player name is shown next to it in the group search until you take it out.</li>
+<li>Your password never leaves your phone.</li>
+<li>You can delete your account yourself in the app at any time.</li>
+</ul>
+
+<h2>3. Data we process</h2>
+<h3>Account and sign-in</h3>
+<p>An account needs an e-mail address, a name, a player name and a password. On the phone, only a verification value of the password is kept, protected in the device's key store.</p>
+<p>When you sign in, the app sends your e-mail address and a sign-in key to our service. The sign-in key is calculated from your password on the phone; the password itself is not transmitted. The service stores:</p>
+<ul>
+<li>your e-mail address only as a verification value, plus a shortened form (for example “f***@w***.com”),</li>
+<li>a verification value of the sign-in key,</li>
+<li>for each signed-in device its type (for example “Android” or “iPhone”), public keys and the times of sign-in and last use,</li>
+<li>your confirmation that you are at least 16, your agreement to the terms of use and your consents,</li>
+<li>your player number and the year of the last season in which you made a prediction (not the prediction itself).</li>
+</ul>
+<p>The members of your groups can see your player number.</p>
+
+<h3>E-mails</h3>
+<p>You only get an e-mail when it is needed: for “forgot password”, when you delete your account without the password, and as a notice when a password was set or changed for your account, so also after you create an account and after your account moves to the new version. You do not have to confirm anything by e-mail when you create an account. It is sent through Google (Apps Script) with the controller's Google account. For this, Google receives your e-mail address and the content of the e-mail, including the code or link in it.</p>
+
+<h3>Your groups</h3>
+<p>For every group that has moved, the service holds the group name, the members' nicknames, who the organiser is, the season and the rules on number of predictions and deadline. The organiser's e-mail address is stored only as a verification value.</p>
+<p>When you search for a group, the app sends your search text and the language or country you chose to the service. This is not stored. New groups can be found; the organiser can take their group out of the search at any time. All signed-in users then see the group name, the organiser's player name, taken and free places, season, number of predictions and deadline, plus language and country if the organiser gives them voluntarily. E-mail addresses, points and the names of the other members are not shown there. If you ask to join, the organiser sees your player name and the shortened form of your e-mail address.</p>
+<p>In addition, the organiser's app stores the names of their searchable groups in a directory at ntfy.sh or ntfy.envs.net. The organiser's e-mail address is not in it, but the address of the directory is calculated from it.</p>
+
+<h3>Predictions, chat and standings</h3>
+<p>Player names and nicknames, predictions and their times, points, chat and direct messages, pinned notes, colours and symbols, online times, app version, achievements, race ratings and the group's premium unlocks are on the members' phones. To stay in sync, the phones send these data to each other through ntfy.sh and ntfy.envs.net.</p>
+<ul>
+<li><b>After your group has moved</b>, the content is encrypted. Only the members of the group have the key; neither the relays nor our service can read it.</li>
+<li>Direct messages use the same channel. The app shows them only to you and the other person.</li>
+<li><b>Before the move</b>, and in groups that still play with version 1.210 or older, the content is not encrypted; direct messages are only obfuscated there.</li>
+</ul>
+<p>In any case the relays see your IP address and when something was sent.</p>
+
+<h3>Profile backup</h3>
+<p>So that signing in is all you need on a new phone, the app backs up your profile with the service: profile, statistics, achievements, settings and the predictions and standings of your groups, plus the keys to your groups. Chat and direct messages are not included. The backup is part of the account and always on.</p>
+<ul>
+<li>The keys to your groups are locked with your password. We cannot open them.</li>
+<li>Your profile data are encrypted as well. So that they are not lost when you forget your password, the service keeps a spare key. Technically we could open these data with it; we do not.</li>
+</ul>
+
+<h3>Consents</h3>
+<p>World ranking, world ranking for your group, late entry of the 2026 season and “profile can be found” are off by default. If you switch one on, the service stores your consent with its time. Without consent the app transmits nothing for it. You can withdraw each one separately and at any time under <b>Profile › Account › Privacy</b>. You can look at the lists without taking part yourself.</p>
+
+<h3>World ranking (voluntary)</h3>
+<p>The app calculates the points on your phone. The service does not receive your predictions.</p>
+<ul>
+<li><b>If you take part,</b> the app sends for each group your player name, your symbol, your colour, your points per race, the group's points rule and the time of the calculation to the service. All signed-in users see rank, name, symbol, colour and points, and the name of your group. If the group cannot be found in the search, only “Group no.” with a number is shown.</li>
+<li><b>If you enter your group as its organiser,</b> the app sends the group's total points per race and, if the group has one, its colour. All signed-in users see rank, points, colour and the group name or “Group no.”. The members' names are not shown there.</li>
+<li><b>The 2026 season</b> is added only if you also agree to the late entry. This is possible until the end of February 2027 at the latest. In January 2028 the service deletes the 2026 season.</li>
+<li><b>If you withdraw,</b> the service immediately takes your name, your symbol and your colour out of the lists, for the current and the previous year. Rank and points remain as “Anonymous” so that nobody moves up. The name of the group stays visible with your entry if the group can be found in the search. So that you do not appear twice when you take part again, the service keeps an irreversible verification value of your account with this entry; it deletes the value with your account, at the latest with the season. If the organiser turns off the world ranking for the group, the group's place likewise remains without name and number.</li>
+<li><b>If you leave the group</b> or are removed from it, your entry remains with your name. If you do not want this, turn off the world ranking.</li>
+<li><b>If you delete your account,</b> rank and points remain as “Deleted player” without your name. If the group is deleted, only its name disappears; your entry remains with your name until you withdraw from the world ranking or delete your account.</li>
+<li><b>Earlier years:</b> The service keeps only the current and the previous calendar year; it deletes older ones in January. The app stores the final standings of a completed season on each user's phone and in their encrypted profile backup. Names last shown there remain readable on those phones, even if you withdraw or delete your account later.</li>
+</ul>
+
+<h3>Friends and searchable profile (voluntary)</h3>
+<p>If you switch on “profile can be found”, you create a profile at the service: nickname, a number to tell people apart, symbol, colour and a public key. Other signed-in users can then find you by the beginning of your nickname. They see these details and, if you take part in the world ranking, your points and ranks there. They do not see your e-mail address or your groups.</p>
+<ul>
+<li>If you search for someone, the app sends your search text to the service. It is not stored.</li>
+<li>The service stores your friends, open requests and whom you block. If you decline a request, it remembers the two accounts and the time for 30 days. The other person is told neither about the refusal nor about a block.</li>
+<li>If you suggest a friend for your group, the organiser sees your friend's profile. If the organiser agrees, your friend sees the name of the group and of the organiser.</li>
+<li>If you switch “profile can be found” off, the service deletes profile, friends, requests and suggestions immediately. Blocks remain until you lift them or delete your account, the note of a refusal until it expires.</li>
+</ul>
+
+<h3>Reporting and blocking</h3>
+<p>If you report a message, the app sends its text unencrypted to our service, together with sender, time, reason and group. If you report a player, the same goes to the service without a message. The group's organiser and we can read the report; a report against the organiser goes only to us. Who reported is not shown. If you report a group from the search, a name in the world ranking or a profile, only we receive the report with the entry concerned and the reason. Names reported by several players may be hidden: at first for at most 14 days, after our check also permanently. We review reports sent to us within 24 hours.</p>
+<p>Whom you block in a group stays on your phone and in your profile backup. The filter for rude words works only on your phone.</p>
+
+<h3>Race data and weather</h3>
+<p>The app gets the calendar, drivers, results, starting grid and weather forecast from our service (fanica-dienst.fanica-dienst.workers.dev), without sign-in and without game data. The weather is for the race track, not for your location. Versions up to 1.210 still ask api.jolpi.ca and api.openf1.org directly for race data; your IP address is transmitted in the process.</p>
+
+<h3>Update check and links</h3>
+<p>When the app opens and when you tap “Check for updates”, the app asks Google Play or the App Store for the latest version. Subscription management, sources, this policy and, on iPhone, Apple's licence terms open in the store or browser. Our terms of use are in the app. Your IP address is transmitted in the process. Invitation links from older versions lead to a page at GitHub and contain a join code and the organiser's e-mail address; the app no longer creates new invitation links.</p>
+
+<h3>Feedback and errors</h3>
+<p>You write feedback with your own mail app. The app itself sends nothing. The error log (the last 50 entries) stays on the phone.</p>
+
+<h3>Notifications and widgets</h3>
+<p>The app schedules reminders on the phone, without a push service. You can switch them off. The home screen widgets (Android only) show data that are already on the phone.</p>
+
+<h3>Backup files and files you share</h3>
+<p>A backup file you create yourself is encrypted with your backup password. Chat and direct messages are not part of any backup the app makes. Pictures, reports, calendars and the export of your data are passed on only by you; the export is not encrypted. On iPhone the app can save the season review to your photos with your permission.</p>
+<p>If you have switched on the device backup of Google or Apple, it may contain data of the app, including the chat on your phone. The password verification value and the group keys are in the key store and are excluded from it.</p>
+
+<h3>Archive data of a private group</h3>
+<p>The app contains first names, predictions and standings of earlier seasons of a private group. Everyone concerned has agreed.</p>
+
+<h2>4. Purchases</h2>
+<p>Premium is currently free for everyone, and nothing is sold. An existing subscription continues in the store until you cancel it there in the subscription management. Payment for it is handled only by Google Play or the App Store. The app receives no payment data, only the confirmation of the purchase.</p>
+
+<h2>5. Purposes and legal bases</h2>
+<ul>
+<li><b>Account, sign-in, e-mails, groups, predictions, chat, profile backup, purchases, update check:</b> so that you can use the app (Art. 6(1)(b) GDPR).</li>
+<li><b>Reports, protection against misuse, connection data such as the IP address, race data and weather:</b> legitimate interest in a safe and working app (Art. 6(1)(f) GDPR).</li>
+<li><b>World ranking, late entry of the 2026 season, searchable profile and friends, archive data:</b> your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time for the future.</li>
+<li><b>Feedback and requests:</b> to answer you (Art. 6(1)(b) or (f) GDPR).</li>
+</ul>
+<p>Without an e-mail address, player name and password no account can be created. There are no automated decisions about you.</p>
+
+<h2>6. Recipients</h2>
+<table>
+<tr><th>Recipient</th><th>What for</th></tr>
+<tr><td>Cloudflare, Inc., USA</td><td>runs the technology of our service on our behalf; the databases are in the EU</td></tr>
+<tr><td>ntfy LLC (ntfy.sh)</td><td>relay for predictions, chat and standings, directory of groups</td></tr>
+<tr><td>envs.net (ntfy.envs.net), Germany</td><td>fallback relay for the same</td></tr>
+<tr><td>Google (Apps Script)</td><td>sending the e-mails; there is no data processing agreement for this</td></tr>
+<tr><td>Google Play, Apple App Store</td><td>purchases, subscription management, update check</td></tr>
+<tr><td>GitHub, Inc., USA</td><td>this page, the sources page and the invitation page</td></tr>
+<tr><td>api.jolpi.ca, api.openf1.org</td><td>race data, only in versions up to 1.210 (IP address only)</td></tr>
+</table>
+<p>Some recipients are based outside the EU or may process data there. According to its own statement, Cloudflare bases transfers to the USA on the EU-US Data Privacy Framework and on standard contractual clauses. For the other recipients the transfer is necessary so that you can use the app (Art. 49(1)(b) GDPR). Data are not sold and not used for advertising.</p>
+
+<h2>7. How long data are kept</h2>
+<table>
+<tr><th>Data</th><th>Period</th></tr>
+<tr><td>Account, consents, player number and profile backup at the service</td><td>until you delete your account; we never delete an account on our own</td></tr>
+<tr><td>Sign-in of a device</td><td>until you sign out, otherwise at most 400 days after the last use</td></tr>
+<tr><td>Codes and links from e-mails</td><td>at most 30 minutes; the link “This wasn't me” 7 days</td></tr>
+<tr><td>Entries in the world ranking</td><td>at the service, the current and the previous calendar year. Your name, your symbol and your colour are shown there until you withdraw or delete your account; rank and points remain without your name. Final standings of earlier years remain on the users' phones. If the group is deleted, only its name disappears; your entry remains with your name until you withdraw from the world ranking or delete your account.</td></tr>
+<tr><td>Searchable profile and friends</td><td>until you switch “profile can be found” off or delete your account</td></tr>
+<tr><td>Friend requests, note of a refusal</td><td>30 days</td></tr>
+<tr><td>Suggestions and invitations for a group</td><td>7 days</td></tr>
+<tr><td>Whom you block under Friends</td><td>until you lift the block or one of the two accounts is deleted</td></tr>
+<tr><td>Group at the service</td><td>as long as a member with an account is in it, then another 30 days</td></tr>
+<tr><td>Join requests, notices about new devices, IDs of your requests (so that nothing arrives twice)</td><td>30 days</td></tr>
+<tr><td>Notices in the app about moving your groups and about the security of your account (type, group, time)</td><td>until you delete your account</td></tr>
+<tr><td>Waiting for a group to move (name and e-mail address only as a verification value)</td><td>until it is assigned, at most 730 days</td></tr>
+<tr><td>Verification values for taking over an account from an older version</td><td>until you delete your account</td></tr>
+<tr><td>Note that a group has moved (only a verification value, also calculated from the organiser's e-mail address)</td><td>no fixed period, so that the same group does not move twice</td></tr>
+<tr><td>Reports</td><td>90 days; if a name is hidden because of it or has been approved again after a check, the report stays longer without its text</td></tr>
+<tr><td>Name of a group or player that we have blocked or approved again after a report</td><td>no fixed period, so that our decision continues to apply; the name of a searchable profile only until you delete your account</td></tr>
+<tr><td>Protection against misuse: verification values of IP address, device and e-mail address</td><td>mostly 1 to 24 hours, at most 30 days</td></tr>
+<tr><td>Log of important events, only with verification values</td><td>13 months</td></tr>
+<tr><td>Backup copies of the database</td><td>3 weeks; we remove older ones the next time we make a backup, the latest one stays until the next backup</td></tr>
+<tr><td>Relays</td><td>at ntfy.sh 12 hours according to the provider, in its backups up to 14 days; we do not know of a period for ntfy.envs.net</td></tr>
+<tr><td>E-mails sent</td><td>may be in the “Sent” folder of the Google account until we delete them there</td></tr>
+<tr><td>Chat in the app</td><td>14 days, pinned messages until they are unpinned</td></tr>
+<tr><td>Other data on the phone</td><td>until you delete your account or remove the app, see section 8</td></tr>
+</table>
+
+<h2 id="delete-account">8. Deleting your account</h2>
+<p><b>In the app:</b> Profile › Account › “Delete account permanently”, then confirm with your password or a code by e-mail. This deletes</p>
+<ul>
+<li>at the service: your sign-in with the verification values and shortened form of your e-mail address, devices, notices about moving and account security, consents, player number, profile backup, your name, your symbol and your colour in the world ranking (rank and points remain as “Deleted player”), searchable profile, friends, requests and blocks; your nickname is replaced there in your groups by “gelöschter Spieler” (deleted player); where it remains after a report is stated below,</li>
+<li>on this phone: e-mail address, name, password verification value, achievements, premium entries, error log and your entries in the app's backup files.</li>
+</ul>
+<p><b>What remains:</b></p>
+<ul>
+<li>Your nickname, predictions and points remain on the other players' phones, otherwise the group's standings would no longer be right. Write to the organiser or to us if you do not want this.</li>
+<li>On your phone, the data of your groups remain until you remove the app, and a verification value of your e-mail address so that the account cannot come back from old data. If you tried Premium, a verification value for that remains too.</li>
+<li>The service removes friends, requests and blocks in the night after the deletion; they are no longer visible anywhere before that. An empty entry remains for 2 to 3 days for cleaning up. Your data are in backup copies for 3 more weeks; we remove older copies the next time we make a backup. The log of important events contains only verification values and is kept for 13 months.</li>
+<li>Some verification values remain at the service, no longer linked to any account; your e-mail address cannot be read from them: in your reports about groups, names and profiles for 90 days (longer if a name is hidden or has been approved again), for protection against misuse at most 30 days. If your group has moved, the note about this remains without a fixed period. In the world ranking the place is shown without a name and without the identifier of your account. In your group's list its place identifier remains until the group is deleted, because the other players' phones need it; if the group comes from an older version of the app, this identifier is calculated from the group and the player name.</li>
+<li>Reports by others about you remain for 90 days, longer without their text if a name is hidden or has been approved again. The report contains the reported name. If, after a report, we have blocked your nickname in a group or in the world ranking or approved it again, the nickname itself remains stored in readable form without a fixed period. The service removes your reports about messages and players in the night after the deletion.</li>
+</ul>
+<p>On iPhone, entries in the keychain may remain even if you remove the app. You delete a copy in the device backup of Google or Apple there.</p>
+<p><b>Without the app:</b> write us an e-mail. The page <a href="https://alonepard10501.github.io/fanica-fun/konto-loeschen.html#en">Delete account</a> explains how. This does not end a subscription; cancel it in the store first.</p>
+
+<h2>9. Your rights</h2>
+<p>You have the right to access, correct, delete, restrict and transfer your data (Art. 15 to 18 and 20 GDPR). You can object to processing based on legitimate interests (Art. 21) and withdraw consents at any time (Art. 7(3)). To do so, write to the e-mail address in the legal notice, preferably from the address of your account. You can get the data on your phone and what our service holds about your account yourself with <b>Profile › Account › Export my data</b>. You can complain to a data protection authority, for example the ULD Schleswig-Holstein, Germany.</p>
+
+<h2>10. Minimum age, no gambling</h2>
+<p>FaNiCa Fun is for people aged 16 and over. You play only for glory and trophies, with no stakes and no cash prizes.</p>
+
+<h2>11. Permissions</h2>
+<p>Internet and network status, notifications (optional), vibration, start after a device restart (so that reminders are kept) and purchases through the store. On iPhone also “Photos – add only”. No location, no camera, no microphone, no contacts.</p>
+
+<h2>12. Changes</h2>
+<p>If something changes in the app that affects your data, we update this policy beforehand and change the date at the top.</p>
+</div>
 </body></html>
