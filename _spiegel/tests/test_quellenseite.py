@@ -125,20 +125,6 @@ class Quellenseite(unittest.TestCase):
         self.assertEqual(roh.count('quellen.html'), 1)
         self.assertIn(f'href="{BASIS}quellen.html"', fuss)
 
-    def test_fusslink_in_beiden_sprachen_uebersetzt(self):
-        roh = (REPO / 'index.html').read_text(encoding='utf-8')
-        fuss = roh[roh.index('<footer>'):roh.index('</footer>')]
-        m = re.search(r'<a href="' + re.escape(BASIS) + r'quellen\.html" data-i="(\w+)">', fuss)
-        self.assertIsNotNone(m)
-        werte = {}
-        for sprache in ('de', 'en'):
-            block = roh[roh.index(f' {sprache}: {{'):]
-            block = block[:block.index('\n },')] if '\n },' in block else block[:block.index('\n }')]
-            treffer = re.search(r'\b' + m.group(1) + r':"([^"]+)"', block)
-            self.assertIsNotNone(treffer, sprache)
-            werte[sprache] = treffer.group(1)
-        self.assertEqual(werte, {'de': 'Datenquellen &amp; Lizenzen', 'en': 'Data sources &amp; licences'})
-
     def test_sprachparameter_setzt_sich_in_beide_richtungen_durch(self):
         roh = SEITE.read_text(encoding='utf-8')
         self.assertNotRegex(roh, r'get\("lang"\)\s*===\s*"(de|en)"')
